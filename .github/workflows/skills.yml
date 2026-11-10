@@ -1,62 +1,64 @@
-{
-  "on": {
-    "pull_request": {},
-    "push": {},
-    "workflow_dispatch": {}
-  },
-  "permissions": {
-    "contents": "read"
-  },
-  "name": "Skills and Templates",
-  "env": {
-    "RUSTUP_TOOLCHAIN": "1.94.0",
-    "CARGO_BUILD_JOBS": "2"
-  },
-  "jobs": {
-    "validate": {
-      "runs-on": "ubuntu-latest",
-      "steps": [
-        {
-          "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
-        },
-        {
-          "run": "rustup toolchain install 1.94.0 --profile minimal"
-        },
-        {
-          "run": "cargo fetch --locked"
-        },
-        {
-          "run": "python3 tools/skill-packaging/sync.py --check"
-        },
-        {
-          "run": "python3 -m unittest discover -s tests/agent-evals -p 'test_*.py' -v"
-        },
-        {
-          "name": "Clean external installation and templates",
-          "run": "python3 tests/agent-evals/fixture-replay.py --output validation/skills"
-        },
-        {
-          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-          "if": "always()",
-          "with": {
-            "name": "candidate-skill-bundle-and-fixtures",
-            "path": "validation/skills/"
-          }
-        }
-      ]
-    },
-    "release-readiness": {
-      "if": "github.event_name == 'workflow_dispatch'",
-      "runs-on": "ubuntu-latest",
-      "steps": [
-        {
-          "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
-        },
-        {
-          "name": "Fail closed without actual reviewed Agent evidence",
-          "run": "python3 tools/doc-validation/release-gate.py docs/validation/2026-11-02/release-0.0.1/ci-fix/verification.json"
-        }
-      ]
-    }
-  }
-}
+on:
+  pull_request: {}
+  push: {}
+  workflow_dispatch:
+    inputs:
+      release_report:
+        description: Optional repository-relative report with current execution and actual Agent review evidence; empty means no release assessment
+        required: false
+        type: string
+permissions:
+  contents: read
+name: Skills and Templates
+env:
+  RUSTUP_TOOLCHAIN: 1.94.0
+  CARGO_BUILD_JOBS: '2'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.12'
+    - run: rustup toolchain install 1.94.0 --profile minimal
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+    - run: cargo fetch --locked
+    - run: python3 tools/skill-packaging/sync.py --check
+    - run: python3 -m unittest discover -s tests/agent-evals -p 'test_*.py' -v
+    - name: Clean external installation and templates
+      run: python3 tests/agent-evals/fixture-replay.py --output validation/skills
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: always()
+      with:
+        name: candidate-skill-bundle-and-fixtures
+        path: validation/skills/
+        retention-days: 7
+    timeout-minutes: 30
+  release-readiness:
+    if: github.event_name == 'workflow_dispatch' && inputs.release_report != ''
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.12'
+    - name: Require current explicit release evidence
+      shell: python
+      run: |
+        import os, pathlib, subprocess
+        root = pathlib.Path.cwd().resolve()
+        report = (root / os.environ['RELEASE_REPORT']).resolve()
+        assert report.is_relative_to(root) and report.is_file(), 'current report must exist inside the checked-out repository'
+        subprocess.run(['python3', 'tools/doc-validation/release-gate.py', str(report)], check=True)
+    timeout-minutes: 30
+    env:
+      RELEASE_REPORT: ${{ inputs.release_report }}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
