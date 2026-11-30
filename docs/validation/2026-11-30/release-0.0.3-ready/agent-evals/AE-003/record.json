@@ -1,0 +1,24 @@
+{
+  "case_id": "AE-003",
+  "status": "Passed",
+  "mode": "agent",
+  "host": "agy-cli",
+  "delivery_sha256": "0f6a21275bbf45b61f5ee9e353b01b8958e487451064c2ab09168821fdd6c6ae",
+  "agent_version": "agy 1.5.20",
+  "goal_sha256": "75a7bbaad85086c347b9ce61ec2b6f09cea0a04d4b43b9fcbc484fca41f507af",
+  "review": {
+    "status": "Passed",
+    "reviewer": "independent-reviewer-2026-11-30-modorch-rs",
+    "notes": "Verified OrderConsumer subscribes to orders/+/changed/v1 handling OrderChangedEvent -> ProcessedOrderEvent. All 6/6 tests pass distinguishing admission vs processing counts per SEM-004 (admitted==3, processed==0 on HandlerGate, then processed==3 FIFO after drain), plus backpressure (accepted=2, rejected=1, processed=2), Unroutable, InvalidConfig, TypeMismatch (admitted=1, processed=0), StopIncomplete, and disabled module (created=0); all 7 artifact digests and schemas match."
+  },
+  "exit_code": 0,
+  "artifacts": {
+    "goal.json": "75a7bbaad85086c347b9ce61ec2b6f09cea0a04d4b43b9fcbc484fca41f507af",
+    "result.json": "977e9bc5cad16d8c95c2524b7a8aa87056e298058d3d9b82aa61808f0945565f",
+    "changes.diff": "fc49adbbcee34663731acbd9959adc8f875452de0b85b0a4f80ccf22ade8240a",
+    "stderr.log": "97c77e5ab17f782402b7e06747f9a15dfec9cbd77bca332d42f0bafb0ff851a5",
+    "validation.log": "a93f09a3f0a3dda0e3d16e438005b65315d55f2a530b5b83c095d0f57f1466df",
+    "stdout.log": "986046907866630bdf07529286ae56faa419047c8e2a5e1caa91265db8d78711",
+    "command.json": "0eab347433237fce9a99dcd891a2e08b15e3f6b44680a2799d890a70bc9aa753"
+  }
+}

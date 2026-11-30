@@ -1,0 +1,40 @@
+$ ["cargo", "run", "-p", "basic-app", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/basic-app`
+basic-app: stopped
+$ ["cargo", "run", "-p", "shared-service", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/shared-service`
+hello from a leased service
+shared-service: released=true
+$ ["cargo", "run", "-p", "event-messaging", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/event-messaging`
+event-messaging: accepted=2, processed=2
+$ ["cargo", "run", "-p", "request-response", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/request-response`
+request-response: completed=42, timeout=Indeterminate
+$ ["cargo", "run", "-p", "scheduled-tasks", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/scheduled-tasks`
+scheduled-tasks: once completed, ticks>=2, drained
+$ ["cargo", "run", "-p", "lifecycle", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/lifecycle`
+lifecycle: setup failed, compensated, primary error retained
+$ ["cargo", "run", "-p", "minimal-app", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/minimal-app`
+$ ["cargo", "run", "-p", "stateful-initiator", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/stateful-initiator`
+hello from a leased service
+$ ["cargo", "run", "-p", "multi-module", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/multi-module`
+stored orders: 1
+$ ["cargo", "run", "-p", "graceful-http", "--locked", "--offline", "--", "--once"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/graceful-http --once`
+http://127.0.0.2:45421

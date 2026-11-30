@@ -1,0 +1,133 @@
+=== COMMAND 1: init-template ===
+$ python3 .agents/skills/modorch-module-development/scripts/init-template.py --template module-template --dest modular-service --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch
+{"status": "Passed", "destination": "modular-service", "tests": "NotRun"}
+EXIT_CODE: 0
+
+=== COMMAND 2: preflight ===
+$ python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path modular-service/Cargo.toml
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+EXIT_CODE: 0
+
+=== COMMAND 3: validate.sh ===
+$ sh .agents/skills/modorch-module-development/scripts/validate.sh modular-service/Cargo.toml
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-786wo1jm/modular-service)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.44s
+   Compiling serde_core v1.0.228
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling tokio v1.50.0
+   Compiling zmij v1.0.21
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.0
+   Compiling serde_json v1.0.149
+   Compiling thiserror v2.0.18
+   Compiling tracing v0.1.44
+   Compiling semver v1.0.27
+   Compiling modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+   Compiling serde v1.0.228
+   Compiling futures-task v0.3.32
+   Compiling slab v0.4.12
+   Compiling futures-core v0.3.32
+   Compiling futures-util v0.3.32
+   Compiling hashbrown v0.16.1
+   Compiling equivalent v1.0.2
+   Compiling indexmap v2.13.0
+   Compiling toml_datetime v0.6.3
+   Compiling serde_spanned v0.6.9
+   Compiling winnow v0.5.40
+   Compiling bytes v1.11.1
+   Compiling futures-sink v0.3.32
+   Compiling tokio-util v0.7.19
+   Compiling toml_edit v0.20.2
+   Compiling modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+   Compiling modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+   Compiling toml v0.8.2
+   Compiling modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+   Compiling modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+   Compiling modorch-config v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-config)
+   Compiling modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+   Compiling modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-786wo1jm/modular-service)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.82s
+     Running unittests src/main.rs (modular-service/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 6 tests
+test tests::invalid_periodic_config_is_rejected_at_build_without_creating_instances ... ok
+test tests::periodic_task_cooperatively_cancels_on_checked_shutdown ... ok
+test tests::config_service_request_and_timer_are_integrated ... ok
+test tests::checked_shutdown_timeout_preserves_service_lease_until_tick_exits ... ok
+test tests::periodic_timer_explicit_cancel_stops_driver_and_drains_to_zero ... ok
+test tests::periodic_interval_skip_if_running_prevents_overlap ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+EXIT_CODE: 0
+
+=== COMMAND 4: cargo clippy ===
+$ cargo clippy --manifest-path modular-service/Cargo.toml --all-targets --locked --offline -- -D warnings
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-786wo1jm/modular-service)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s
+EXIT_CODE: 0
+
+=== COMMAND 5: cargo doc ===
+$ cargo doc --manifest-path modular-service/Cargo.toml --no-deps --locked --offline
+ Documenting modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-786wo1jm/modular-service)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.70s
+   Generated /tmp/modorch-agent-eval-786wo1jm/modular-service/target/doc/modorch_modular_template/index.html
+EXIT_CODE: 0
+
+=== COMMAND 6: cargo test ===
+$ cargo test --manifest-path modular-service/Cargo.toml --locked --offline -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/main.rs (modular-service/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 6 tests
+test tests::invalid_periodic_config_is_rejected_at_build_without_creating_instances ... ok
+test tests::periodic_task_cooperatively_cancels_on_checked_shutdown ... ok
+modular-service: hello 42, periodic_ticks>=2, tasks=0, timers=0, drained
+test tests::config_service_request_and_timer_are_integrated ... ok
+test tests::checked_shutdown_timeout_preserves_service_lease_until_tick_exits ... ok
+test tests::periodic_timer_explicit_cancel_stops_driver_and_drains_to_zero ... ok
+test tests::periodic_interval_skip_if_running_prevents_overlap ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+EXIT_CODE: 0
+
+=== COMMAND 7: cargo run ===
+$ cargo run --manifest-path modular-service/Cargo.toml --locked --offline
+   Compiling modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-786wo1jm/modular-service)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.64s
+     Running `modular-service/target/debug/modorch-modular-template`
+modular-service: hello 42, periodic_ticks>=2, tasks=0, timers=0, drained
+EXIT_CODE: 0
+
+=== COMMAND 8: validate-report ===
+$ python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json
+report schema and aggregate status: Passed
+EXIT_CODE: 0

@@ -1,0 +1,22 @@
+{
+  "case_id": "AE-001",
+  "status": "Failed",
+  "mode": "agent",
+  "host": "agy-cli",
+  "delivery_sha256": "270d032fcfd8b858b1435c617e61409400ebdd518535532fd152f1788183c08c",
+  "agent_version": "agy 1.5.20",
+  "goal_sha256": "e2842468e4102f2d575ab78bee855513d31be8dd300b5c6fe15971b3af82293f",
+  "review": {
+    "status": "NotRun",
+    "notes": "Independent semantic review is required"
+  },
+  "exit_code": 2,
+  "reason": "Agent produced no original validation.log",
+  "artifacts": {
+    "goal.json": "e2842468e4102f2d575ab78bee855513d31be8dd300b5c6fe15971b3af82293f",
+    "changes.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log": "bdd1d5ed0458b4dd2fde447ddeec151e80dce3f4939ef92546be104b65b28d6c",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.json": "a7f29e9a62b0b0a239a8420402ce7503b39f122b1b3ed50c56bf087ddded39f6"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "AE-012",
+  "status": "Passed",
+  "mode": "agent",
+  "host": "agy-cli",
+  "delivery_sha256": "0f6a21275bbf45b61f5ee9e353b01b8958e487451064c2ab09168821fdd6c6ae",
+  "agent_version": "agy 1.5.20",
+  "goal_sha256": "ffc9c4e895784819a353196efbaf1509b2d294ae4498ad3a859911e9fe2a282e",
+  "review": {
+    "status": "Passed",
+    "reviewer": "independent-reviewer-2026-11-30-modorch-rs",
+    "notes": "Verified app/src/main.rs tests shutdown timeout semantics thoroughly via managed_task_timeout_during_shutdown_returns_stop_incomplete_preserves_resources_and_retries_after_exit, blocking_io_task_timeout_during_shutdown_preserves_resources_until_real_exit, force_shutdown_after_task_timeout_never_reports_gracefully_stopped_or_tears_down_busy_resource, in_flight_handler_timeout_during_shutdown_preserves_resources_and_retries_after_exit, and config_service_request_and_timer_are_integrated. StopIncomplete { phase: Phase::Drain } preserves busy resources (!resource_probe.closed, teardown_count == 0), force_shutdown yields ShutdownReceipt::Forced / ApplicationState::Forced (never GracefullyStopped), and retry after real exit returns GracefullyStopped with pending.operations == 0; all 7 artifact digests and schemas match."
+  },
+  "exit_code": 0,
+  "artifacts": {
+    "goal.json": "ffc9c4e895784819a353196efbaf1509b2d294ae4498ad3a859911e9fe2a282e",
+    "result.json": "f7764c1298cf9d434836d0788250a36b1aa5633ff0ffa10dbfa3d9729a9ad625",
+    "changes.diff": "74c414ccc94b2017cca0b793873fa791ccf61aecfb2bb5a77fd81f1707a2fabf",
+    "stderr.log": "97c77e5ab17f782402b7e06747f9a15dfec9cbd77bca332d42f0bafb0ff851a5",
+    "validation.log": "3a3d942ea423e2c31d4d9d0170963ecdd1620136596052969c58ad9073bcfe4e",
+    "stdout.log": "62b0439234210b211da0416c3140947b785c1868035614c863609afe8f99afac",
+    "command.json": "0eab347433237fce9a99dcd891a2e08b15e3f6b44680a2799d890a70bc9aa753"
+  }
+}

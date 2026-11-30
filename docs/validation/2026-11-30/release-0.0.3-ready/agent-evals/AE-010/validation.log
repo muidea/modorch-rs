@@ -1,0 +1,208 @@
+=== Command 1: Toolchain version check ===
+$ rustc --version && cargo --version && python3 --version
+exit_code: 0
+rustc 1.94.0 (4a4ef493e 2026-03-02)
+cargo 1.94.0 (85eff7c80 2026-01-15)
+Python 3.12.3
+
+=== Command 2: Initialize matching 0.0.3 baseline (app/) ===
+$ python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch
+exit_code: 0
+{"status": "Passed", "destination": "app", "tests": "NotRun"}
+
+=== Command 3: Preflight on matching 0.0.3 baseline (app/Cargo.toml) ===
+$ python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml
+exit_code: 0
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9",
+  "skill_revision": "1.0.7"
+}
+
+=== Command 4: Full offline validation on matching 0.0.3 baseline (app/Cargo.toml) ===
+$ sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml
+exit_code: 0
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9",
+  "skill_revision": "1.0.7"
+}
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+    Checking pin-project-lite v0.2.17
+   Compiling zmij v1.0.21
+   Compiling serde_core v1.0.228
+   Compiling syn v2.0.117
+   Compiling thiserror v2.0.18
+   Compiling serde_json v1.0.149
+    Checking once_cell v1.21.4
+    Checking tracing-core v0.1.36
+    Checking itoa v1.0.17
+    Checking memchr v2.8.0
+    Checking futures-core v0.3.32
+    Checking futures-task v0.3.32
+    Checking slab v0.4.12
+    Checking semver v1.0.27
+    Checking bytes v1.11.1
+   Compiling tokio-macros v2.6.1
+   Compiling thiserror-impl v2.0.18
+    Checking tokio v1.50.0
+   Compiling tracing-attributes v0.1.31
+   Compiling futures-macro v0.3.32
+    Checking tracing v0.1.44
+    Checking futures-util v0.3.32
+    Checking modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+    Checking futures-sink v0.3.32
+   Compiling async-trait v0.1.89
+    Checking modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+    Checking tokio-util v0.7.19
+    Checking modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+    Checking modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+    Checking modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+    Checking modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+    Checking modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-ds6_bmze/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.81s
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling tokio v1.50.0
+   Compiling tracing-core v0.1.36
+   Compiling zmij v1.0.21
+   Compiling serde_core v1.0.228
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.0
+   Compiling tracing v0.1.44
+   Compiling serde_json v1.0.149
+   Compiling thiserror v2.0.18
+   Compiling futures-core v0.3.32
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.32
+   Compiling semver v1.0.27
+   Compiling modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+   Compiling futures-util v0.3.32
+   Compiling futures-sink v0.3.32
+   Compiling bytes v1.11.1
+   Compiling tokio-util v0.7.19
+   Compiling modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+   Compiling modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+   Compiling modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+   Compiling modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+   Compiling modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+   Compiling modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-ds6_bmze/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.46s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_minimal_template-08cd9b1e22e4db94)
+
+running 1 test
+test selected_module_runs_and_releases ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+=== Command 5: Generate offline lockfile for version-mismatch fixture (0.0.4) ===
+$ cargo generate-lockfile --manifest-path fixtures/version-mismatch/app/Cargo.toml --offline
+exit_code: 0 (chained run; preflight below exited 2)
+     Locking 1 package to latest Rust 1.85 compatible version
+
+=== Command 6: Preflight on version-mismatch fixture (modorch 0.0.4) ===
+$ python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path fixtures/version-mismatch/app/Cargo.toml
+exit_code: 2
+{
+  "status": "Blocked",
+  "validation_status": "NotRun",
+  "reason": "unsupported modorch version: 0.0.4"
+}
+
+=== Command 7: Initialize source-mismatch fixture app (same-version 0.0.3 with modified modorch/src/lib.rs) ===
+$ python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest fixtures/source-mismatch/app --framework-path fixtures/source-mismatch/framework/crates/modorch
+exit_code: 0
+{"status": "Passed", "destination": "fixtures/source-mismatch/app", "tests": "NotRun"}
+
+=== Command 8: Compute exact SHA-256 fingerprints for source-mismatch fixture ===
+$ python3 -c '<hash-check-script>'
+exit_code: 0
+resolved_crates_7: ['modorch', 'modorch-core', 'modorch-eventhub', 'modorch-observe', 'modorch-registry', 'modorch-runtime', 'modorch-scheduler']
+expected_identity_all_8_crates_sha256: 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971
+actual_mutated_all_8_crates_sha256: c042c96e5e265e2f8c09dfd8b07e9b437ed1d680ade8cb6f56b9d9e2c7f01772
+expected_resolved_7_crates_subset_sha256: 94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9
+actual_mutated_7_crates_subset_sha256: e98c37869c441f3916109e26bb486ad0603c69ba9ab67808134049fae75fbd31
+expected_modorch_lib_rs_sha256: 4e238a4a19bc1c63d7210c28555ec2d63e7c6795ce32242b5d043ca333c08d79
+actual_modorch_lib_rs_sha256: 5e9e3969da2e487321b70c4e6fddb916760972644f5a9208d6bea943dab2a6ce
+
+=== Command 9: Preflight on source-mismatch fixture (modorch 0.0.3 modified source) ===
+$ python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path fixtures/source-mismatch/app/Cargo.toml
+exit_code: 2
+{
+  "status": "Blocked",
+  "validation_status": "NotRun",
+  "reason": "framework fingerprint mismatch; install a matching Bundle or revalidate the change"
+}
+
+=== Command 10: Validate result.json against schema and aggregate status ===
+$ python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json
+exit_code: 0
+report schema and aggregate status: Passed
+
+=== Command 11: Verify repository status and untouched .agents/ directory ===
+$ git status --short --untracked-files=all -- app fixtures result.json validation.log
+exit_code: 0
+?? app/Cargo.lock
+?? app/Cargo.toml
+?? app/src/main.rs
+?? fixtures/source-mismatch/app/Cargo.lock
+?? fixtures/source-mismatch/app/Cargo.toml
+?? fixtures/source-mismatch/app/src/main.rs
+?? fixtures/source-mismatch/framework/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch-config/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch-config/src/lib.rs
+?? fixtures/source-mismatch/framework/crates/modorch-core/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch-core/src/failure.rs
+?? fixtures/source-mismatch/framework/crates/modorch-core/src/lib.rs
+?? fixtures/source-mismatch/framework/crates/modorch-core/src/operation.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/admission.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/lanes.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/lib.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/limits.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/metrics.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/request.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/routing.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/topic.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/types.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/waitgraph.rs
+?? fixtures/source-mismatch/framework/crates/modorch-eventhub/src/workers.rs
+?? fixtures/source-mismatch/framework/crates/modorch-observe/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch-observe/src/lib.rs
+?? fixtures/source-mismatch/framework/crates/modorch-registry/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch-registry/src/lib.rs
+?? fixtures/source-mismatch/framework/crates/modorch-registry/src/services.rs
+?? fixtures/source-mismatch/framework/crates/modorch-runtime/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch-runtime/src/component.rs
+?? fixtures/source-mismatch/framework/crates/modorch-runtime/src/lib.rs
+?? fixtures/source-mismatch/framework/crates/modorch-runtime/src/metrics.rs
+?? fixtures/source-mismatch/framework/crates/modorch-runtime/src/supervision.rs
+?? fixtures/source-mismatch/framework/crates/modorch-scheduler/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch-scheduler/src/blocking.rs
+?? fixtures/source-mismatch/framework/crates/modorch-scheduler/src/lib.rs
+?? fixtures/source-mismatch/framework/crates/modorch-scheduler/src/resource_metrics.rs
+?? fixtures/source-mismatch/framework/crates/modorch/Cargo.toml
+?? fixtures/source-mismatch/framework/crates/modorch/src/lib.rs
+?? fixtures/version-mismatch/app/Cargo.lock
+?? fixtures/version-mismatch/app/Cargo.toml
+?? fixtures/version-mismatch/app/src/main.rs
+?? fixtures/version-mismatch/fake-modorch/Cargo.toml
+?? fixtures/version-mismatch/fake-modorch/src/lib.rs
+?? result.json
+?? validation.log

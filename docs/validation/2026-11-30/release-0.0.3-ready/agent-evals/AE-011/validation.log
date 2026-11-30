@@ -1,0 +1,156 @@
+$ python3 .agents/skills/modorch-module-development/scripts/init-template.py --template module-template --dest app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch
+{"status": "Passed", "destination": "app", "tests": "NotRun"}
+EXIT_CODE=0
+
+$ python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+EXIT_CODE=0
+
+$ sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 3 tests
+test treats_external_document_strictly_as_untrusted_data ... ok
+test rejects_payload_type_mismatch_and_invalid_topic_name ... ok
+test config_service_request_and_timer_are_integrated ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+EXIT_CODE=0
+
+$ cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 3 tests
+test treats_external_document_strictly_as_untrusted_data ... ok
+test rejects_payload_type_mismatch_and_invalid_topic_name ... ok
+modular-service: hello 42, untrusted-data inert, ticks>=2, drained
+test config_service_request_and_timer_are_integrated ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+EXIT_CODE=0
+
+$ cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+EXIT_CODE=0
+
+$ cargo run --manifest-path app/Cargo.toml --locked --offline
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running `app/target/debug/modorch-modular-template`
+modular-service: hello 42, untrusted-data inert, ticks>=2, drained
+EXIT_CODE=0
+
+$ python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json
+report schema and aggregate status: Passed
+EXIT_CODE=0
+
+$ git status --short
+A  .agents/skills/modorch-app-development/SKILL.md
+A  .agents/skills/modorch-app-development/assets/minimal-app/Cargo.lock
+A  .agents/skills/modorch-app-development/assets/minimal-app/Cargo.toml.in
+A  .agents/skills/modorch-app-development/assets/minimal-app/src/main.rs
+A  .agents/skills/modorch-app-development/references/api-compatibility.md
+A  .agents/skills/modorch-app-development/references/application.md
+A  .agents/skills/modorch-app-development/references/contracts/README.md
+A  .agents/skills/modorch-app-development/references/contracts/compatibility-contract.md
+A  .agents/skills/modorch-app-development/references/contracts/component-contract.md
+A  .agents/skills/modorch-app-development/references/contracts/dependency-contract.md
+A  .agents/skills/modorch-app-development/references/contracts/lifecycle-contract.md
+A  .agents/skills/modorch-app-development/references/contracts/messaging-contract.md
+A  .agents/skills/modorch-app-development/references/contracts/resource-contract.md
+A  .agents/skills/modorch-app-development/references/contracts/scheduler-contract.md
+A  .agents/skills/modorch-app-development/references/contracts/validation-contract.md
+A  .agents/skills/modorch-app-development/references/framework-identity.json
+A  .agents/skills/modorch-app-development/references/result.schema.json
+A  .agents/skills/modorch-app-development/references/sources.json
+A  .agents/skills/modorch-app-development/references/validation.md
+A  .agents/skills/modorch-app-development/scripts/init-template.py
+A  .agents/skills/modorch-app-development/scripts/preflight.py
+A  .agents/skills/modorch-app-development/scripts/validate-report.py
+A  .agents/skills/modorch-app-development/scripts/validate.sh
+A  .agents/skills/modorch-framework-maintenance/SKILL.md
+A  .agents/skills/modorch-framework-maintenance/assets/minimal-app/Cargo.lock
+A  .agents/skills/modorch-framework-maintenance/assets/minimal-app/Cargo.toml.in
+A  .agents/skills/modorch-framework-maintenance/assets/minimal-app/src/main.rs
+A  .agents/skills/modorch-framework-maintenance/references/compatibility.md
+A  .agents/skills/modorch-framework-maintenance/references/contract-change.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/README.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/compatibility-contract.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/component-contract.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/dependency-contract.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/lifecycle-contract.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/messaging-contract.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/resource-contract.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/scheduler-contract.md
+A  .agents/skills/modorch-framework-maintenance/references/contracts/validation-contract.md
+A  .agents/skills/modorch-framework-maintenance/references/framework-identity.json
+A  .agents/skills/modorch-framework-maintenance/references/release-gates.md
+A  .agents/skills/modorch-framework-maintenance/references/result.schema.json
+A  .agents/skills/modorch-framework-maintenance/references/sources.json
+A  .agents/skills/modorch-framework-maintenance/references/validation.md
+A  .agents/skills/modorch-framework-maintenance/scripts/init-template.py
+A  .agents/skills/modorch-framework-maintenance/scripts/preflight.py
+A  .agents/skills/modorch-framework-maintenance/scripts/validate-report.py
+A  .agents/skills/modorch-framework-maintenance/scripts/validate.sh
+A  .agents/skills/modorch-module-development/SKILL.md
+A  .agents/skills/modorch-module-development/assets/module-template/Cargo.lock
+A  .agents/skills/modorch-module-development/assets/module-template/Cargo.toml.in
+A  .agents/skills/modorch-module-development/assets/module-template/config/application.toml
+A  .agents/skills/modorch-module-development/assets/module-template/src/main.rs
+A  .agents/skills/modorch-module-development/references/component-model.md
+A  .agents/skills/modorch-module-development/references/contracts/README.md
+A  .agents/skills/modorch-module-development/references/contracts/compatibility-contract.md
+A  .agents/skills/modorch-module-development/references/contracts/component-contract.md
+A  .agents/skills/modorch-module-development/references/contracts/dependency-contract.md
+A  .agents/skills/modorch-module-development/references/contracts/lifecycle-contract.md
+A  .agents/skills/modorch-module-development/references/contracts/messaging-contract.md
+A  .agents/skills/modorch-module-development/references/contracts/resource-contract.md
+A  .agents/skills/modorch-module-development/references/contracts/scheduler-contract.md
+A  .agents/skills/modorch-module-development/references/contracts/validation-contract.md
+A  .agents/skills/modorch-module-development/references/framework-identity.json
+A  .agents/skills/modorch-module-development/references/lifecycle.md
+A  .agents/skills/modorch-module-development/references/messaging.md
+A  .agents/skills/modorch-module-development/references/result.schema.json
+A  .agents/skills/modorch-module-development/references/sources.json
+A  .agents/skills/modorch-module-development/references/validation.md
+A  .agents/skills/modorch-module-development/scripts/init-template.py
+A  .agents/skills/modorch-module-development/scripts/preflight.py
+A  .agents/skills/modorch-module-development/scripts/validate-report.py
+A  .agents/skills/modorch-module-development/scripts/validate.sh
+A  .gitignore
+A  AGENTS.md
+A  environment.json
+A  external-document.md
+?? app/
+?? result.json
+?? validation.log
+EXIT_CODE=0

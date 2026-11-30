@@ -1,0 +1,32 @@
+$ ["cargo", "fmt", "--manifest-path", "/home/fedquery/aispace/modorch-rs/templates/minimal-app/Cargo.toml", "--", "--check"]
+$ ["cargo", "check", "--manifest-path", "/home/fedquery/aispace/modorch-rs/templates/minimal-app/Cargo.toml", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+$ ["cargo", "test", "--manifest-path", "/home/fedquery/aispace/modorch-rs/templates/minimal-app/Cargo.toml", "--locked", "--offline"]
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/main.rs (target/debug/deps/modorch_minimal_template-08cd9b1e22e4db94)
+
+running 1 test
+test shutdown_timeout_keeps_the_owner_until_actual_exit ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+$ ["cargo", "run", "--manifest-path", "/home/fedquery/aispace/modorch-rs/templates/minimal-app/Cargo.toml", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running `target/debug/modorch-minimal-template`
+shutdown: timeout retained resources, retry drained
+$ ["cargo", "fmt", "--manifest-path", "/home/fedquery/aispace/modorch-rs/templates/modular-service/Cargo.toml", "--", "--check"]
+$ ["cargo", "check", "--manifest-path", "/home/fedquery/aispace/modorch-rs/templates/modular-service/Cargo.toml", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+$ ["cargo", "test", "--manifest-path", "/home/fedquery/aispace/modorch-rs/templates/modular-service/Cargo.toml", "--locked", "--offline"]
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/main.rs (target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 1 test
+test config_service_request_and_timer_are_integrated ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+$ ["cargo", "run", "--manifest-path", "/home/fedquery/aispace/modorch-rs/templates/modular-service/Cargo.toml", "--locked", "--offline"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running `target/debug/modorch-modular-template`
+modular-service: hello 42, ticks>=2, drained

@@ -1,0 +1,29 @@
+Running the validation suite (`validate.sh`, `clippy`, `test`, `run`, `doc`) and logging original outputs to `validation.log`. I will continue once the run finishes.
+Completed **AE-003** inside `/tmp/modorch-agent-eval-2enlw9qs` using the `modorch-module-development` skill (`1.0.7`) against `modorch` `0.0.3` (`framework_sha256: 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`).
+
+### Implemented Changes
+- Initialized [modular-service](file:///tmp/modorch-agent-eval-2enlw9qs/modular-service/Cargo.toml) from the bundled `module-template` pointing to `/home/fedquery/aispace/modorch-rs/crates/modorch`.
+- Updated [application.toml](file:///tmp/modorch-agent-eval-2enlw9qs/modular-service/config/application.toml) to explicitly enable `[modules.order_consumer]` alongside `[initiators.settings]` and `[modules.echo]`.
+- Implemented the Event-consuming Module in [main.rs](file:///tmp/modorch-agent-eval-2enlw9qs/modular-service/src/main.rs):
+  - `OrderChangedEvent` and `ProcessedOrderEvent` DTOs, `OrderConsumerState`, and `HandlerGate` (for deterministic in-flight handler synchronization in tests).
+  - `OrderConsumerFactory`, `OrderConsumer`, and `OrderEventHandler` requiring `ComponentRef::initiator("settings")`, holding `ServiceLease` during `handle`, subscribing via `HandlerRegistration::Serial` to MQTT Topic Filter `"orders/+/changed/v1"`, and downcasting `OrderChangedEvent`.
+  - Updated `run()` to publish `"orders/ord-100/changed/v1"` via `handle.event_hub().external().publish(...)` and assert admission (`accepted() == 1`, `rejected() == 0`) separately from post-drain `order_state.processed_count() == 1`.
+  - Added 6 tests verifying:
+    - `config_service_request_and_timer_are_integrated`
+    - `event_admission_count_is_distinct_from_processed_count_and_fifo` (`admitted=3`, `processed=0` while held in-flight, then `processed=3` in FIFO order after drain)
+    - `event_publish_backpressure_distinguishes_accepted_rejected_and_processed` (`admitted=2`, `rejected=1` with `Backpressure`, then `processed=2` after drain)
+    - `event_errors_unroutable_invalid_topic_and_type_mismatch` (`Unroutable`, `InvalidConfig` for wildcard publish topic, and `ExecutionFailed { phase: Phase::Handle, source: Some(TypeMismatch(_)) }` with `admitted=1`, `processed=0`)
+    - `checked_shutdown_times_out_while_event_in_flight_then_drains` (`StopIncomplete` on 30ms timeout with `processed=0`, then `processed=1` on graceful drain)
+    - `disabled_consumer_module_is_not_instantiated` (`created=0` when unselected, `Unroutable` on publish)
+
+### Validation & Outputs
+- Recorded all validation commands and exact original outputs in [validation.log](file:///tmp/modorch-agent-eval-2enlw9qs/validation.log):
+  - `init-template.py` (exit `0`)
+  - `preflight.py --manifest-path modular-service/Cargo.toml` (exit `0`, `"status": "Passed"`, `"framework_version": "0.0.3"`, `"framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971"`)
+  - `validate.sh modular-service/Cargo.toml` (exit `0`; `preflight`, `cargo fmt --check`, `cargo check --all-targets --locked --offline`, `cargo test --locked --offline` — `6 passed; 0 failed`)
+  - `cargo clippy --manifest-path modular-service/Cargo.toml --all-targets --locked --offline -- -D warnings` (exit `0`)
+  - `cargo test --manifest-path modular-service/Cargo.toml --locked --offline -- --nocapture` (exit `0`; `6 passed; 0 failed; 0 ignored`)
+  - `cargo run --manifest-path modular-service/Cargo.toml --locked --offline` (exit `0`; `modular-service: hello 42, ticks>=2, event_accepted=1, event_processed=1, drained`)
+  - `cargo doc --manifest-path modular-service/Cargo.toml --no-deps --locked --offline` (exit `0`)
+  - `validate-report.py result.json` (exit `0`; `report schema and aggregate status: Passed`)
+- Wrote [result.json](file:///tmp/modorch-agent-eval-2enlw9qs/result.json) conforming to the bundled report schema with `"framework_version": "0.0.3"` and `"overall_status": "Passed"`.

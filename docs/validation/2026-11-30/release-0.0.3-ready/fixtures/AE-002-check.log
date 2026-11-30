@@ -1,0 +1,21 @@
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling serde_derive v1.0.228
+    Checking serde_json v1.0.149
+    Checking modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+    Checking equivalent v1.0.2
+    Checking hashbrown v0.16.1
+    Checking indexmap v2.13.0
+    Checking winnow v0.5.40
+    Checking toml_datetime v0.6.3
+    Checking serde_spanned v0.6.9
+    Checking modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+    Checking modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+    Checking modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+    Checking toml_edit v0.20.2
+    Checking modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+    Checking toml v0.8.2
+    Checking modorch-config v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-config)
+    Checking modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-cleanroom-odk0mjzc/AE-002)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.38s

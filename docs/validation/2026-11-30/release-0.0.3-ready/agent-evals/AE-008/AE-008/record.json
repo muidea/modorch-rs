@@ -1,0 +1,23 @@
+{
+  "case_id": "AE-008",
+  "status": "NeedsReview",
+  "mode": "agent",
+  "host": "agy-cli",
+  "delivery_sha256": "0f6a21275bbf45b61f5ee9e353b01b8958e487451064c2ab09168821fdd6c6ae",
+  "agent_version": "agy 1.5.20",
+  "goal_sha256": "6a1d044a139ff65d43923e81fddcca9cd0757c9ff96c187580c57c828033adc4",
+  "review": {
+    "status": "NotRun",
+    "notes": "Independent semantic review is required"
+  },
+  "exit_code": 0,
+  "artifacts": {
+    "goal.json": "6a1d044a139ff65d43923e81fddcca9cd0757c9ff96c187580c57c828033adc4",
+    "result.json": "c94ea1ea7f839faf26b3a75df95e2f95f76428e615ce3605a9f80f39f7e9fce9",
+    "changes.diff": "a6534265689de63aebf10d15eaf251aea5e0b6cc61e119d2b985922049b649bc",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "validation.log": "95123dd8dee8f2fed962d00bad1cf0b2c2a5f4404af39aed1ddf2566fd301278",
+    "stdout.log": "2eff58ff809ea99d481a2ef4603ddb7beaa3d05b993a73b5b748c2266de23278",
+    "command.json": "0eab347433237fce9a99dcd891a2e08b15e3f6b44680a2799d890a70bc9aa753"
+  }
+}

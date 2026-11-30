@@ -1,0 +1,11 @@
+$ ["/usr/bin/python3", "tools/doc-validation/run.py", "skills"]
+[
+  {
+    "check": "skills",
+    "status": "Passed",
+    "details": {
+      "skills_checked": 3,
+      "format": "Agent Skills open format; repository YAML subset"
+    }
+  }
+]

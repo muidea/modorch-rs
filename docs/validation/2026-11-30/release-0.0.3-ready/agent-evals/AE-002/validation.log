@@ -1,0 +1,89 @@
+$ python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml
+[exit code: 0]
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+
+$ sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml
+[exit code: 0]
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-yujd766u/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.45s
+   Compiling modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-yujd766u/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.73s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 7 tests
+test tests::disabled_shared_config_dependency_is_rejected_at_build ... ok
+test tests::undeclared_module_receives_access_denied_for_shared_config ... ok
+test tests::default_selection_is_empty_and_build_does_not_instantiate ... ok
+test tests::invalid_shared_config_is_rejected_before_instantiation ... ok
+test tests::config_service_request_and_timer_are_integrated ... ok
+test tests::held_service_lease_blocks_owner_teardown_until_returned ... ok
+test tests::inflight_handler_service_lease_blocks_owner_teardown_until_handler_completes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+$ cargo fmt --manifest-path app/Cargo.toml -- --check
+[exit code: 0]
+
+$ cargo check --manifest-path app/Cargo.toml --all-targets --locked --offline
+[exit code: 0]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s
+
+$ cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings
+[exit code: 0]
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-yujd766u/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.58s
+
+$ cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture
+[exit code: 0]
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 7 tests
+test tests::disabled_shared_config_dependency_is_rejected_at_build ... ok
+test tests::undeclared_module_receives_access_denied_for_shared_config ... ok
+test tests::default_selection_is_empty_and_build_does_not_instantiate ... ok
+test tests::invalid_shared_config_is_rejected_before_instantiation ... ok
+modular-service: hello 42, orders:checkout:retries=3, ticks>=2, drained
+test tests::config_service_request_and_timer_are_integrated ... ok
+test tests::held_service_lease_blocks_owner_teardown_until_returned ... ok
+test tests::inflight_handler_service_lease_blocks_owner_teardown_until_handler_completes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+$ cargo run --manifest-path app/Cargo.toml --locked --offline
+[exit code: 0]
+   Compiling modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-yujd766u/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s
+     Running `app/target/debug/modorch-modular-template`
+modular-service: hello 42, orders:checkout:retries=3, ticks>=2, drained
+
+$ python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json
+[exit code: 0]
+report schema and aggregate status: Passed

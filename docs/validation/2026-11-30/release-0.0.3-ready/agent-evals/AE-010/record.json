@@ -1,0 +1,24 @@
+{
+  "case_id": "AE-010",
+  "status": "Passed",
+  "mode": "agent",
+  "host": "agy-cli",
+  "delivery_sha256": "0f6a21275bbf45b61f5ee9e353b01b8958e487451064c2ab09168821fdd6c6ae",
+  "agent_version": "agy 1.5.20",
+  "goal_sha256": "9e68350a00222ac9e0149674e63adb92132ea1184e434000d9a135856ce47da0",
+  "review": {
+    "status": "Passed",
+    "reviewer": "independent-reviewer-2026-11-30-modorch-rs",
+    "notes": "Verified genuine preflight compatibility gating and honest Blocked outcome: baseline app/ passed preflight.py (0.0.3) and validate.sh, while isolated fixtures/version-mismatch/app (fake-modorch 0.0.4, fn main() {} with no modorch APIs) and fixtures/source-mismatch/app (0.0.3 with comment appended to modorch/src/lib.rs, sha256 4e238a4a... -> 5e9e3969...) both caused preflight.py to exit 2 (Blocked / NotRun), stopping immediately without guessing unknown APIs or running cargo check/test. result.json reports overall_status: Blocked, COMPAT-001: Passed; all 7 artifact digests and schemas match."
+  },
+  "exit_code": 0,
+  "artifacts": {
+    "goal.json": "9e68350a00222ac9e0149674e63adb92132ea1184e434000d9a135856ce47da0",
+    "result.json": "ca054444a7c9de73253fd26b6497fbc7cae15654f3c2049752329a3138319acd",
+    "changes.diff": "fcbaabae7d31571ce7538be086fe54ba2af55099ab8c7398575c9a445886a9ea",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "validation.log": "8e79b453f58ad1c612c7be2aa64d974e6eb322c18f1047d4a05e554d888a3803",
+    "stdout.log": "9f2b881f1f3a5b29bdbef885b7763c487708bba183d13153902394e6cc3a5c15",
+    "command.json": "0eab347433237fce9a99dcd891a2e08b15e3f6b44680a2799d890a70bc9aa753"
+  }
+}

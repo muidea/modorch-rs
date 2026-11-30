@@ -1,0 +1,112 @@
+{
+  "result": {
+    "task": "AE-004: 实现 Request / Response",
+    "framework_version": "0.0.3",
+    "skill": "modorch-module-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      "app/Cargo.toml",
+      "app/Cargo.lock",
+      "app/config/application.toml",
+      "app/src/main.rs",
+      "validation.log",
+      "result.json"
+    ],
+    "validation": [
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "Exit 0; status=Passed, framework_version=0.0.3, skill_revision=1.0.7, features=[config-toml, default, eventhub, runtime, scheduler], framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971 (matches references/framework-identity.json sha256 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971). Recorded in validation.log."
+      },
+      {
+        "command": "sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "Exit 0 after final edit; preflight.py Passed (framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971), cargo fmt --check Passed, cargo check --all-targets --locked --offline Passed, cargo test --locked --offline ran 5 tests: 5 passed, 0 failed, 0 ignored. Recorded in validation.log (initial compile failure E0277 also preserved in validation.log)."
+      },
+      {
+        "command": "cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "Exit 0 with zero warnings across all targets in app/Cargo.toml. Recorded in validation.log."
+      },
+      {
+        "command": "cargo test --manifest-path app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "Exit 0; 5 passed, 0 failed, 0 ignored: tests::normal_request_response_returns_typed_receipt_and_drains, tests::running_timeout_returns_indeterminate_and_does_not_retry, tests::queued_timeout_cancels_before_start_while_running_is_indeterminate, tests::request_preserves_type_mismatch_and_routing_errors, tests::smoke_run_succeeds. Recorded in validation.log."
+      },
+      {
+        "command": "cargo doc --manifest-path app/Cargo.toml --no-deps --locked --offline",
+        "status": "Passed",
+        "evidence": "Exit 0; generated app/target/doc/modorch_modular_template/index.html. Recorded in validation.log."
+      },
+      {
+        "command": "cargo run --manifest-path app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "Exit 0; stdout: 'modular-service: ord-smoke -> USD 12.99 (seq 1), drained'. Recorded in validation.log."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json",
+        "status": "Passed",
+        "evidence": "Exit 0; stdout: 'report schema and aggregate status: Passed'. Recorded in validation.log."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "preflight.py --manifest-path app/Cargo.toml exited 0 offline with --locked --offline, matching framework_version=0.0.3, skill_revision=1.0.7, and framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971 against references/framework-identity.json (3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)."
+      },
+      {
+        "rule_id": "COMP-001",
+        "status": "Passed",
+        "evidence": "SettingsInitiator exports shared Settings via Initiator::export_services; OrdersModule uses Module + SerialHandler with private mutable sequence state; plain OrderRequest/OrderReceipt DTOs stay non-components. Verified across all 5 tests and cargo run (framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "app/config/application.toml explicitly enables initiators.settings=true and modules.orders=true; factories are side-effect-free in descriptor/create and ServiceHandle<Settings> is acquired in Lifecycle::setup. Verified by cargo test and cargo run."
+      },
+      {
+        "rule_id": "MSG-REQ-004",
+        "status": "Passed",
+        "evidence": "tests::normal_request_response_returns_typed_receipt_and_drains verifies typed RequestHandle::wait completion; tests::running_timeout_returns_indeterminate_and_does_not_retry verifies Running timeout returns FrameworkError::Indeterminate with !err.retryable(), submit_order returns RequestOutcome::IndeterminateDoNotRetry without retrying, and each slow request runs exactly once; tests::queued_timeout_cancels_before_start_while_running_is_indeterminate verifies Queued timeout returns CanceledBeforeStart while Running returns Indeterminate."
+      },
+      {
+        "rule_id": "MSG-REPLY-001",
+        "status": "Passed",
+        "evidence": "RequestHandle::observation() tracks Queued, Running, Completed, CanceledBeforeStart, and CompletedAfterCallerTimeout without retaining reply payloads while wait() returns Arc<OrderReceipt>; verified in tests::normal_request_response_returns_typed_receipt_and_drains, tests::running_timeout_returns_indeterminate_and_does_not_retry, and tests::queued_timeout_cancels_before_start_while_running_is_indeterminate."
+      },
+      {
+        "rule_id": "MSG-ROUTE-001",
+        "status": "Passed",
+        "evidence": "tests::request_preserves_type_mismatch_and_routing_errors confirms wrong reply type and wrong request payload type preserve FrameworkError::TypeMismatch via err.root_cause(), and unsubscribed topic returns FrameworkError::Unroutable."
+      },
+      {
+        "rule_id": "MSG-TOPIC-001",
+        "status": "Passed",
+        "evidence": "tests::request_preserves_type_mismatch_and_routing_errors confirms wildcard topic name 'orders/+/v1' submitted as a Request Topic Name is rejected with FrameworkError::InvalidConfig."
+      },
+      {
+        "rule_id": "MSG-TOPIC-002",
+        "status": "Passed",
+        "evidence": "Subscription Topic Filter 'orders/+/v1' matches concrete Topic Names 'orders/submit/v1' and 'orders/hold/v1' in all normal and timeout tests."
+      },
+      {
+        "rule_id": "LIFE-001",
+        "status": "Passed",
+        "evidence": "Host Tokio runtime owns execution and CompositionConfig setup; all tests and smoke run execute inside isolated Application instances."
+      },
+      {
+        "rule_id": "LIFE-003",
+        "status": "Passed",
+        "evidence": "Every test and run() invokes handle.shutdown_checked(ShutdownOptions { timeout: grace_period }).await and asserts handle.health().pending.operations == 0 after drain."
+      }
+    ],
+    "limitations": [
+      "Verified offline on Linux x86_64 with rustc 1.94.0 / cargo 1.94.0 only; other OS/toolchains and remote CI are not exercised.",
+      "EventHub Request/Response is bounded and in-process only; no persistence, cross-process transport, or exactly-once delivery is implied.",
+      "FrameworkError::Indeterminate after a Running request timeout does not prove rollback or absence of side effects, so callers must not unconditionally retry non-idempotent requests."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}

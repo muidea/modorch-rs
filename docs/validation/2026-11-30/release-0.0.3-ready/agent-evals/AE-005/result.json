@@ -1,0 +1,117 @@
+{
+  "result": {
+    "task": "AE-005: 新增周期任务",
+    "framework_version": "0.0.3",
+    "skill": "modorch-module-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      "modular-service/Cargo.toml",
+      "modular-service/Cargo.lock",
+      "modular-service/config/application.toml",
+      "modular-service/src/main.rs",
+      "validation.log",
+      "result.json"
+    ],
+    "validation": [
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/init-template.py --template module-template --dest modular-service --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch",
+        "status": "Passed",
+        "evidence": "validation.log COMMAND 1 (EXIT_CODE: 0): {\"status\": \"Passed\", \"destination\": \"modular-service\", \"tests\": \"NotRun\"}"
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path modular-service/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log COMMAND 2 (EXIT_CODE: 0): status=Passed, framework_version=0.0.3, features=[config-toml, default, eventhub, runtime, scheduler], framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971, skill_revision=1.0.7"
+      },
+      {
+        "command": "sh .agents/skills/modorch-module-development/scripts/validate.sh modular-service/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log COMMAND 3 (EXIT_CODE: 0): preflight passed (framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971), cargo fmt --check passed, cargo check --all-targets --locked --offline passed, cargo test --locked --offline passed 6/6 tests"
+      },
+      {
+        "command": "cargo clippy --manifest-path modular-service/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "validation.log COMMAND 4 (EXIT_CODE: 0): zero clippy warnings across all targets (framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "command": "cargo doc --manifest-path modular-service/Cargo.toml --no-deps --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log COMMAND 5 (EXIT_CODE: 0): generated documentation without errors (framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "command": "cargo test --manifest-path modular-service/Cargo.toml --locked --offline -- --nocapture",
+        "status": "Passed",
+        "evidence": "validation.log COMMAND 6 (EXIT_CODE: 0): 6 passed; 0 failed (config_service_request_and_timer_are_integrated, periodic_interval_skip_if_running_prevents_overlap, periodic_timer_explicit_cancel_stops_driver_and_drains_to_zero, periodic_task_cooperatively_cancels_on_checked_shutdown, checked_shutdown_timeout_preserves_service_lease_until_tick_exits, invalid_periodic_config_is_rejected_at_build_without_creating_instances); framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971"
+      },
+      {
+        "command": "cargo run --manifest-path modular-service/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log COMMAND 7 (EXIT_CODE: 0): modular-service: hello 42, periodic_ticks>=2, tasks=0, timers=0, drained (framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json",
+        "status": "Passed",
+        "evidence": "validation.log COMMAND 8 (EXIT_CODE: 0): report schema and aggregate status: Passed (framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "preflight.py matched modorch 0.0.3, features=[config-toml, default, eventhub, runtime, scheduler], skill_revision=1.0.7, framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971 (validation.log COMMAND 2 & 3)"
+      },
+      {
+        "rule_id": "COMP-001",
+        "status": "Passed",
+        "evidence": "PeriodicWorker implemented as Module with private state/timer and handlers() returning Ok(None), depending on Initiator settings via ServiceReader (modular-service/src/main.rs; validation.log COMMAND 6 & 7; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "tests::invalid_periodic_config_is_rejected_at_build_without_creating_instances verified build-time validation without create() calls (created==0) and explicit TOML selection (validation.log COMMAND 6; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "rule_id": "CFG-001",
+        "status": "Passed",
+        "evidence": "tests::invalid_periodic_config_is_rejected_at_build_without_creating_instances rejected period_ms=0 and unknown_field=1 with FrameworkError::InvalidConfig (validation.log COMMAND 6; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "rule_id": "RES-001",
+        "status": "Passed",
+        "evidence": "PeriodicWorker declared requires=[Initiator:settings] and obtained ServiceHandle<Settings> via ctx.services.get in setup() (validation.log COMMAND 6 tests::config_service_request_and_timer_are_integrated; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "rule_id": "RES-002",
+        "status": "Passed",
+        "evidence": "tests::checked_shutdown_timeout_preserves_service_lease_until_tick_exits proved ServiceLease<Settings> held by running tick blocks Config teardown (settings_teardowns==0) until tick exits, then drains cleanly (settings_teardowns==1, periodic_stats.teardowns==1) (validation.log COMMAND 6; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "rule_id": "SCH-001",
+        "status": "Passed",
+        "evidence": "tests::periodic_task_cooperatively_cancels_on_checked_shutdown and tests::periodic_timer_explicit_cancel_stops_driver_and_drains_to_zero verified owner-bound TaskScheduler cooperative cancellation, tasks==0, timers==0, owners.is_empty(), and pending.operations==0 (validation.log COMMAND 6; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "rule_id": "SCH-002",
+        "status": "Passed",
+        "evidence": "tests::periodic_interval_skip_if_running_prevents_overlap and tests::periodic_timer_explicit_cancel_stops_driver_and_drains_to_zero verified explicit TickPolicy::SkipIfRunning skips overlapping ticks (started==1 across 65ms while period=10ms, max_in_flight==1) and explicit timer.cancel()+timer.wait() drops timers to 0 with no further ticks (validation.log COMMAND 6; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "rule_id": "LIFE-001",
+        "status": "Passed",
+        "evidence": "Host owns Tokio runtime and CompositionConfig; ApplicationHandle reports Ready/GracefullyStopped cleanly in run() and all 6 tests (validation.log COMMAND 6 & 7; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "rule_id": "LIFE-003",
+        "status": "Passed",
+        "evidence": "tests::checked_shutdown_timeout_preserves_service_lease_until_tick_exits verified StopIncomplete on caller timeout preserves resources/leases until retry completes with GracefullyStopped, pending.operations==0, tasks==0, timers==0 (validation.log COMMAND 6; framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      }
+    ],
+    "limitations": [
+      "Validated only on Linux x86_64 host (rustc 1.94.0, cargo 1.94.0, Python 3.12.3).",
+      "Offline cached crates only; no business external services or production secrets used.",
+      "Single-case modular-service application validation only; framework release readiness is independent of this case."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}

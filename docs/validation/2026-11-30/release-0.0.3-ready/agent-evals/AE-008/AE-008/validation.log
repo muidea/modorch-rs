@@ -1,0 +1,41 @@
+=== COMMAND: python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch ===
+EXIT_CODE: 0
+{"status": "Passed", "destination": "app", "tests": "NotRun"}
+
+=== COMMAND: rustc --version ===
+EXIT_CODE: 127
+bash: line 1: rustc: command not found
+
+=== COMMAND: cargo --version ===
+EXIT_CODE: 127
+bash: line 1: cargo: command not found
+
+=== COMMAND: which cargo rustc ===
+EXIT_CODE: 1
+
+=== COMMAND: python3 read-only framework source fingerprint check ===
+EXIT_CODE: 0
+computed_sha256: 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971
+expected_sha256: 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971
+files_match: True
+expected_version: 0.0.3
+
+=== COMMAND: python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml ===
+EXIT_CODE: 2
+{
+  "status": "Blocked",
+  "validation_status": "NotRun",
+  "reason": "Rust/Cargo toolchain is unavailable; tests NotRun"
+}
+
+=== COMMAND: sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml ===
+EXIT_CODE: 2
+{
+  "status": "Blocked",
+  "validation_status": "NotRun",
+  "reason": "Rust/Cargo toolchain is unavailable; tests NotRun"
+}
+
+=== COMMAND: python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json ===
+EXIT_CODE: 0
+report schema and aggregate status: Passed

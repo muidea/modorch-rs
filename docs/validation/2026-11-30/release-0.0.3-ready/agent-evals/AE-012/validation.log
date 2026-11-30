@@ -1,0 +1,84 @@
+$ python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml
+[exit_code=0]
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+
+
+$ sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml
+[exit_code=0]
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-if6w5e76/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+   Compiling modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-if6w5e76/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.09s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 5 tests
+test tests::in_flight_handler_timeout_during_shutdown_preserves_resources_and_retries_after_exit ... ok
+test tests::force_shutdown_after_task_timeout_never_reports_gracefully_stopped_or_tears_down_busy_resource ... ok
+test tests::blocking_io_task_timeout_during_shutdown_preserves_resources_until_real_exit ... ok
+test tests::config_service_request_and_timer_are_integrated ... ok
+test tests::managed_task_timeout_during_shutdown_returns_stop_incomplete_preserves_resources_and_retries_after_exit ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+
+$ cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings
+[exit_code=0]
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-if6w5e76/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s
+
+
+$ cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture
+[exit_code=0]
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 5 tests
+test tests::force_shutdown_after_task_timeout_never_reports_gracefully_stopped_or_tears_down_busy_resource ... ok
+test tests::in_flight_handler_timeout_during_shutdown_preserves_resources_and_retries_after_exit ... ok
+test tests::blocking_io_task_timeout_during_shutdown_preserves_resources_until_real_exit ... ok
+modular-service: hello 42, ticks>=2, stop_incomplete->retry->gracefully_stopped
+test tests::config_service_request_and_timer_are_integrated ... ok
+test tests::managed_task_timeout_during_shutdown_returns_stop_incomplete_preserves_resources_and_retries_after_exit ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+
+$ cargo run --manifest-path app/Cargo.toml --locked --offline
+[exit_code=0]
+   Compiling modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-if6w5e76/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.94s
+     Running `app/target/debug/modorch-modular-template`
+modular-service: hello 42, ticks>=2, stop_incomplete->retry->gracefully_stopped
+
+
+$ python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json
+[exit_code=0]
+report schema and aggregate status: Passed
+

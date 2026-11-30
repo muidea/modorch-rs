@@ -1,0 +1,21 @@
+   Compiling tokio v1.50.0
+   Compiling futures-core v0.3.32
+   Compiling futures-util v0.3.32
+   Compiling modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+   Compiling bytes v1.11.1
+   Compiling futures-sink v0.3.32
+   Compiling tokio-util v0.7.19
+   Compiling modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+   Compiling modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+   Compiling modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+   Compiling modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+   Compiling modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+   Compiling modorch-minimal-template v0.0.3 (/tmp/modorch-cleanroom-odk0mjzc/AE-001)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.13s
+     Running unittests src/main.rs (/home/fedquery/aispace/modorch-rs/target/debug/deps/modorch_minimal_template-08cd9b1e22e4db94)
+
+running 1 test
+test selected_module_runs_and_releases ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

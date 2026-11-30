@@ -1,0 +1,86 @@
+=== COMMAND ===
+$ rustc --version && cargo --version && python3 --version
+=== OUTPUT ===
+rustc 1.94.0 (4a4ef493e 2026-03-02)
+cargo 1.94.0 (85eff7c80 2026-01-15)
+Python 3.12.3
+=== EXIT CODE: 0 ===
+
+=== COMMAND ===
+$ python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path /home/fedquery/aispace/modorch-rs/crates/modorch/Cargo.toml
+=== OUTPUT ===
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+=== EXIT CODE: 0 ===
+
+=== COMMAND ===
+$ sha256sum /home/fedquery/aispace/modorch-rs/crates/modorch/Cargo.toml /home/fedquery/aispace/modorch-rs/crates/modorch/src/lib.rs /home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/Cargo.toml /home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs /home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs
+=== OUTPUT ===
+a212a8daaa6bd80f994317ba44787cad057fe383ef9388259b1ba51e8029ceba  /home/fedquery/aispace/modorch-rs/crates/modorch/Cargo.toml
+4e238a4a19bc1c63d7210c28555ec2d63e7c6795ce32242b5d043ca333c08d79  /home/fedquery/aispace/modorch-rs/crates/modorch/src/lib.rs
+b875c2c0575a3a06f7080720e65bac9a9567e06c4eb26a8a1060b05dfbd94763  /home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/Cargo.toml
+d7a88c46e92c1cb33dcfbd29b572e51a6da7da97242f12d7e7e53f9fdf51c453  /home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs
+8648b4dcab441af9972b2822111c6015a25b3587db1fc3b857ce82a64ae92930  /home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs
+=== EXIT CODE: 0 ===
+
+=== COMMAND ===
+$ grep -nE "impl TaskScheduler|pub (async )?fn |pub use modorch_scheduler|pub use crate::TaskScheduler" /home/fedquery/aispace/modorch-rs/crates/modorch/src/lib.rs /home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs /home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs
+=== OUTPUT ===
+/home/fedquery/aispace/modorch-rs/crates/modorch/src/lib.rs:54:pub use modorch_scheduler::*;
+/home/fedquery/aispace/modorch-rs/crates/modorch/src/lib.rs:61:    pub use crate::TaskScheduler;
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:110:    pub fn operation_id(&self) -> OperationId {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:116:    pub fn state(&self) -> TaskState {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:120:    pub fn cancel(&self) {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:126:    pub async fn wait(&self) -> FrameworkResult<()> {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:136:    pub async fn wait_finished(&self) -> FrameworkResult<()> {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:296:    pub fn cancel(&self) {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:300:    pub async fn wait(&self) {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:326:    pub fn new(
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:343:    pub fn with_resources(
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:392:    pub fn for_owner(&self, owner: ComponentRef) -> TaskScheduler {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:428:    pub fn begin_shutdown(&self) {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:439:    pub fn pending_owners(&self) -> BTreeMap<ComponentRef, usize> {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:449:    pub fn force_cancel(&self) {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:461:impl TaskScheduler {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:465:    pub fn owner(&self) -> &ComponentRef {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:471:    pub fn spawn<F, Fut>(&self, task: F) -> FrameworkResult<TaskHandle>
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:598:    pub fn delay(&self, delay: Duration, task: TaskFactory) -> FrameworkResult<TimerHandle> {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:604:    pub fn interval(&self, spec: IntervalSpec, task: TaskFactory) -> FrameworkResult<TimerHandle> {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:752:    pub fn metrics(&self) -> TaskMetrics {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs:782:    pub fn stop_owners(&self, owners: &std::collections::BTreeSet<ComponentRef>) {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:67:    pub fn validate(&self) -> FrameworkResult<()> {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:139:    pub fn new(
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:174:    pub fn operation_id(&self) -> OperationId {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:180:    pub fn state(&self) -> TaskState {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:186:    pub fn cancel(&self) {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:192:    pub fn task(&self) -> &TaskHandle {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:198:    pub async fn wait(self) -> FrameworkResult<T> {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:204:    pub async fn wait_finished(self) -> FrameworkResult<T> {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:209:impl TaskScheduler {
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:213:    pub fn spawn_cpu<F, T>(&self, task: F) -> FrameworkResult<BlockingTaskHandle<T>>
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:223:    pub fn spawn_blocking_io<F, T>(&self, task: F) -> FrameworkResult<BlockingTaskHandle<T>>
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:409:    pub async fn spawn_cpu_wait<F, T>(
+/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs:422:    pub async fn spawn_blocking_io_wait<F, T>(
+=== EXIT CODE: 0 ===
+
+=== COMMAND ===
+$ grep -rnE "fn every\b|::every\b" /home/fedquery/aispace/modorch-rs/crates/
+=== OUTPUT ===
+=== EXIT CODE: 1 ===
+
+=== COMMAND ===
+$ python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json
+=== OUTPUT ===
+report schema and aggregate status: Passed
+=== EXIT CODE: 0 ===
+

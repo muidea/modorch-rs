@@ -1,0 +1,9 @@
+   Compiling modorch-minimal-template v0.0.3 (/tmp/modorch-cleanroom-odk0mjzc/AE-006)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.53s
+     Running unittests src/main.rs (/home/fedquery/aispace/modorch-rs/target/debug/deps/modorch_minimal_template-08cd9b1e22e4db94)
+
+running 1 test
+test invalid_graph_never_creates_a_component ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

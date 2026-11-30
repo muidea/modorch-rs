@@ -1,0 +1,5 @@
+已完成 AE-003：新增 Event 消费 Module，处理 `OrderCreated` DTO，并验证准入计数与处理计数独立。
+
+8 项测试及 fmt、check、Clippy、doc、smoke 全部通过。框架 `0.0.3` 指纹匹配，原框架仓库未修改。
+
+[验收报告](result.json) · [原始验证日志](validation.log)

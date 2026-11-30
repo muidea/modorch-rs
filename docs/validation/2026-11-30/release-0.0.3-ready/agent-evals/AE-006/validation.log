@@ -1,0 +1,87 @@
+=== COMMAND: python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9",
+  "skill_revision": "1.0.7"
+}
+=== EXIT_CODE: 0
+
+=== COMMAND: sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9",
+  "skill_revision": "1.0.7"
+}
+    Checking modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-l2kg8nvf/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+   Compiling modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-l2kg8nvf/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.28s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_minimal_template-08cd9b1e22e4db94)
+
+running 6 tests
+test disabled_dependency_rejected_before_resource_creation ... ok
+test missing_dependency_rejected_before_resource_creation ... ok
+test dependency_cycles_rejected_before_resource_creation ... ok
+test duplicate_and_unavailable_components_rejected_before_resource_creation ... ok
+test cross_layer_initiator_dependency_rejected_before_resource_creation ... ok
+test remediated_graph_and_optional_ordering_run_and_shutdown_cleanly ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+=== EXIT_CODE: 0
+
+=== COMMAND: cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings
+    Checking modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-l2kg8nvf/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+=== EXIT_CODE: 0
+
+=== COMMAND: cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_minimal_template-08cd9b1e22e4db94)
+
+running 6 tests
+test missing_dependency_rejected_before_resource_creation ... ok
+test duplicate_and_unavailable_components_rejected_before_resource_creation ... ok
+test disabled_dependency_rejected_before_resource_creation ... ok
+test cross_layer_initiator_dependency_rejected_before_resource_creation ... ok
+test dependency_cycles_rejected_before_resource_creation ... ok
+test remediated_graph_and_optional_ordering_run_and_shutdown_cleanly ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+=== EXIT_CODE: 0
+
+=== COMMAND: cargo run --manifest-path app/Cargo.toml --locked --offline
+   Compiling modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-l2kg8nvf/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.28s
+     Running `app/target/debug/modorch-minimal-template`
+[missing] unregistered required dependency: Module:orders requires Initiator:db, which has no registered factory (IncludeRequired cannot fabricate unknown components); raw=missing dependency Initiator:db required by Module:orders
+[disabled] disabled required dependency: Module:orders requires Initiator:db, which is registered but not enabled in ComponentSelection (enable it explicitly or opt into DependencyResolution::IncludeRequired); raw=disabled dependency Initiator:db required by Module:orders
+[cycle] dependency cycle detected: [Module:billing -> Module:ledger -> Module:billing]; raw=dependency cycle: [ComponentRef { kind: Module, id: "billing" }, ComponentRef { kind: Module, id: "ledger" }, ComponentRef { kind: Module, id: "billing" }]
+[cycle] dependency cycle detected: [Module:self_loop -> Module:self_loop]; raw=dependency cycle: [ComponentRef { kind: Module, id: "self_loop" }, ComponentRef { kind: Module, id: "self_loop" }]
+[cycle] dependency cycle detected: [Module:alpha -> Module:beta -> Module:alpha]; raw=dependency cycle: [ComponentRef { kind: Module, id: "alpha" }, ComponentRef { kind: Module, id: "beta" }, ComponentRef { kind: Module, id: "alpha" }]
+[cross-layer] invalid dependency or component configuration: Initiator:db cannot depend on Module:orders; raw=invalid configuration: Initiator:db cannot depend on Module:orders
+[cross-layer] invalid dependency or component configuration: Initiator:db cannot depend on Module:orders; raw=invalid configuration: Initiator:db cannot depend on Module:orders
+[identity] duplicate component registration for Module:orders; raw=duplicate component: Module:orders
+[identity] selected component is unavailable (not registered): Module:ghost; raw=component unavailable: Module:ghost
+ae-006 dependency diagnostics: ok
+=== EXIT_CODE: 0
+
+=== COMMAND: python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json
+report schema and aggregate status: Passed
+=== EXIT_CODE: 0
+

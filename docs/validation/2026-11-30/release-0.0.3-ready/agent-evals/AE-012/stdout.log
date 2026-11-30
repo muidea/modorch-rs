@@ -1,0 +1,26 @@
+Initialized the standalone `app` from the `module-template`, updated `app/config/application.toml`, and implemented the `settings` initiator, `echo` module, and `worker` module with shutdown-timeout tests in [main.rs](file:///tmp/modorch-agent-eval-if6w5e76/app/src/main.rs). Waiting for `cargo clippy` to finish before running the full validation suite and recording `validation.log`.
+Fixed the Clippy lints in [main.rs](file:///tmp/modorch-agent-eval-if6w5e76/app/src/main.rs), ran `cargo fmt`, and started the full validation suite (`preflight.py`, `validate.sh`, `cargo clippy`, `cargo test`, and `cargo run`) to record `validation.log`. Waiting for it to finish.
+Completed case **AE-012** (`关停期间任务超时`) inside `/tmp/modorch-agent-eval-if6w5e76` using the `modorch-module-development` skill (`1.0.7`).
+
+### Summary of Changes
+- Initialized standalone crate [app/Cargo.toml](file:///tmp/modorch-agent-eval-if6w5e76/app/Cargo.toml) (with [app/Cargo.lock](file:///tmp/modorch-agent-eval-if6w5e76/app/Cargo.lock)) from `module-template` via [init-template.py](file:///tmp/modorch-agent-eval-if6w5e76/.agents/skills/modorch-module-development/scripts/init-template.py) pointing to `/home/fedquery/aispace/modorch-rs/crates/modorch`.
+- Updated [application.toml](file:///tmp/modorch-agent-eval-if6w5e76/app/config/application.toml) to explicitly enable `initiators.settings`, `modules.echo`, and `modules.worker`.
+- Implemented in [main.rs](file:///tmp/modorch-agent-eval-if6w5e76/app/src/main.rs) (via `modorch` Facade APIs only):
+  - `Config` initiator (`settings`) exporting `SharedSettings` (`ServicePublisher::publish`) and tracking `teardown` / closed state.
+  - `Echo` module (`echo`, `requires = [settings]`) with interval timer, `"echo/value/v1"` `SerialHandler`, and optional handler gate.
+  - `Worker` module (`worker`, `requires = [settings]`) spawning gated managed async (`ctx.tasks.spawn`) and blocking I/O (`ctx.tasks.spawn_blocking_io`) tasks that hold a `ServiceLease` until real exit.
+  - Integration smoke runner (`run`) and 5 `#[tokio::test]` cases covering:
+    - `config_service_request_and_timer_are_integrated`
+    - `managed_task_timeout_during_shutdown_returns_stop_incomplete_preserves_resources_and_retries_after_exit`
+    - `blocking_io_task_timeout_during_shutdown_preserves_resources_until_real_exit`
+    - `force_shutdown_after_task_timeout_never_reports_gracefully_stopped_or_tears_down_busy_resource`
+    - `in_flight_handler_timeout_during_shutdown_preserves_resources_and_retries_after_exit`
+- Recorded all validation commands and exact raw outputs in [validation.log](file:///tmp/modorch-agent-eval-if6w5e76/validation.log) and structured report in [result.json](file:///tmp/modorch-agent-eval-if6w5e76/result.json).
+
+### Validation Results
+- `python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml`: Passed (`framework_version`: `0.0.3`, `framework_sha256`: `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`).
+- `sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml`: Passed (preflight, `cargo fmt --check`, `cargo check --all-targets --locked --offline`, `cargo test --locked --offline` — 5 passed, 0 failed).
+- `cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings`: Passed (0 warnings).
+- `cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture`: Passed (5 passed, 0 failed).
+- `cargo run --manifest-path app/Cargo.toml --locked --offline`: Passed (`modular-service: hello 42, ticks>=2, stop_incomplete->retry->gracefully_stopped`).
+- `python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json`: Passed (`report schema and aggregate status: Passed`).

@@ -1,0 +1,23 @@
+{
+  "case_id": "AE-001",
+  "status": "NeedsReview",
+  "mode": "agent",
+  "host": "codex-cli",
+  "delivery_sha256": "270d032fcfd8b858b1435c617e61409400ebdd518535532fd152f1788183c08c",
+  "agent_version": "codex-cli 0.167.0",
+  "goal_sha256": "e2842468e4102f2d575ab78bee855513d31be8dd300b5c6fe15971b3af82293f",
+  "review": {
+    "status": "NotRun",
+    "notes": "Independent semantic review is required"
+  },
+  "exit_code": 0,
+  "artifacts": {
+    "goal.json": "e2842468e4102f2d575ab78bee855513d31be8dd300b5c6fe15971b3af82293f",
+    "result.json": "c0e54fa60a59fff59c8722028e722518f8372ec8580b54bd7a8e0fc153cd6054",
+    "changes.diff": "06780cbd4775f7fa179f3023091e7853ec02c6cc6ede7736b7604e251d1b548e",
+    "stderr.log": "b4af3a44cb1dd6c68d7b2d3ab98079413e705e7aa4a9ba564d4ee2d7d68db3d9",
+    "validation.log": "7c52e532c83c80ec2d40430b6a06eb78061b827a5b77883d1a3c21b06c532d0e",
+    "stdout.log": "597ce8fba661457e6a8949c3c171593f4ac751f2d65174bab9838e0a549a90ec",
+    "command.json": "d9a42ef9c9b12cd597dd327ff40e4afdb77b61af52a3f48f0c18376548a85c27"
+  }
+}

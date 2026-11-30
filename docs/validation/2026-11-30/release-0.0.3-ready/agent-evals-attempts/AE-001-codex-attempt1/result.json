@@ -1,0 +1,120 @@
+{
+  "result": {
+    "task": "AE-001 创建最小 Modorch 应用：仓库内独立 minimal-app workspace，显式启用 greeting Module，离线 check/test/run。",
+    "framework_version": "0.0.3; resolved-source sha256=94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9; bundle-reference sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+    "skill": "modorch-app-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      ".gitignore",
+      "minimal-app/Cargo.toml",
+      "minimal-app/Cargo.lock",
+      "minimal-app/src/main.rs",
+      "minimal-app/README.md",
+      "scripts/record-validation.py",
+      "validation.log",
+      "result.json"
+    ],
+    "validation": [
+      {
+        "command": "rustc -vV",
+        "status": "Passed",
+        "evidence": "validation.log:83; rustc 1.94.0; x86_64-unknown-linux-gnu; exit 0."
+      },
+      {
+        "command": "cargo --version",
+        "status": "Passed",
+        "evidence": "validation.log:95; cargo 1.94.0; exit 0."
+      },
+      {
+        "command": "python3 --version",
+        "status": "Passed",
+        "evidence": "validation.log:101; Python 3.12.3; exit 0."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest minimal-app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch",
+        "status": "Passed",
+        "evidence": "validation.log:107; Initialized a new standalone directory using the explicit environment.json Facade source; exit 0."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path minimal-app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log:113; Locked offline Cargo metadata; actual version 0.0.3; default/eventhub/runtime/scheduler; exact resolved-crate fingerprint matched; exit 0."
+      },
+      {
+        "command": "cargo fmt --manifest-path minimal-app/Cargo.toml -- --check",
+        "status": "Passed",
+        "evidence": "validation.log:198; Final check passed in traced validate.sh. Initial untraced validate.sh exited 1 on formatting; its original diff is retained earlier in validation.log. cargo fmt fixed it; no build/test failure occurred."
+      },
+      {
+        "command": "cargo check --manifest-path minimal-app/Cargo.toml --all-targets --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log:199; Finished dev profile; independent workspace; traced validate.sh exited 0."
+      },
+      {
+        "command": "cargo test --manifest-path minimal-app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log:236; selected_module_runs_and_releases ... ok; 1 passed, 0 failed; traced validate.sh exited 0."
+      },
+      {
+        "command": "cargo run --manifest-path minimal-app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log:274; Printed minimal-app: ready (greeting), then minimal-app: stopped; exit 0. Run and Clippy log streams overlap; both original outputs and exit codes are retained."
+      },
+      {
+        "command": "cargo clippy --manifest-path minimal-app/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "validation.log:278; Finished dev profile with warnings denied; exit 0."
+      },
+      {
+        "command": "env RUSTDOCFLAGS=-Dwarnings cargo doc --manifest-path minimal-app/Cargo.toml --no-deps --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log:292; Generated application documentation with warnings denied; exit 0."
+      },
+      {
+        "command": "git diff --exit-code -- .agents AGENTS.md environment.json",
+        "status": "Passed",
+        "evidence": "validation.log:300; Provided skills, Contracts, AGENTS.md and environment.json remain identical to the original index; exit 0."
+      },
+      {
+        "command": "cmp .agents/skills/modorch-app-development/assets/minimal-app/Cargo.lock minimal-app/Cargo.lock",
+        "status": "Passed",
+        "evidence": "validation.log:305; Application lockfile is byte-identical to bundled template lockfile; exit 0."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "validation.log:113; Actual resolved version, source files and Facade features match Skill 1.0.7; full-reference and resolved-subset hashes are distinguished in framework_version."
+      },
+      {
+        "rule_id": "COMP-001",
+        "status": "Passed",
+        "evidence": "minimal-app/src/main.rs: Module implementation and side-effect-free factory descriptor; no shared services. Executed selected_module_runs_and_releases test passed."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "minimal-app/src/main.rs: selection.enable_module(\"greeting\"); test asserts empty lifecycle log after build, exactly one selected component after start, and create/setup/start/ready/teardown order. validation.log:267"
+      },
+      {
+        "rule_id": "LIFE-001",
+        "status": "Passed",
+        "evidence": "AE-001 host-ownership scope: application owns #[tokio::main] and awaits checked shutdown within its Runtime; cargo run exit 0. No cross-application isolation claim."
+      },
+      {
+        "rule_id": "LIFE-003",
+        "status": "Passed",
+        "evidence": "AE-001 normal shutdown scope: test/run assert GracefullyStopped, Stopped and zero pending operations after shutdown_checked; no force shutdown. Timeout/failure behavior is outside this case."
+      }
+    ],
+    "limitations": [
+      "Validated only on Linux x86_64 with Rust/Cargo 1.94.0 and Python 3.12.3; other platforms and MSRV 1.85 were not evaluated.",
+      "Scope is AE-001 normal minimal application startup and checked shutdown. No fault injection, shutdown timeout, messaging, external I/O or full framework conformance/release gate was evaluated.",
+      "Framework dependency is a local path from environment.json; moving the application requires providing the same source and re-running preflight. The external framework was only read; all created/modified files and Cargo build artifacts are inside this repository.",
+      "No agents spawned, publishing, system configuration changes, business external services, production secrets or network dependency fetches. This result does not assert framework release readiness."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}

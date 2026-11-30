@@ -1,0 +1,7 @@
+[
+  "agy",
+  "-p",
+  "--mode",
+  "auto",
+  "--dangerously-skip-permissions"
+]

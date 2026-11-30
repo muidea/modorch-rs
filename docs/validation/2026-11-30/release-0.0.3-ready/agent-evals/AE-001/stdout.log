@@ -1,0 +1,20 @@
+Initialized `minimal-app/` from the `minimal-app` template and recorded the output in `validation.log`. Next, running `preflight.py` to verify the framework version, features, and source fingerprint.
+Preflight passed for `modorch 0.0.3` with default features and matching fingerprint (`94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9`). Next, updating `minimal-app/src/main.rs` to assert readiness and default empty selection behavior, then formatting.
+Updated `minimal-app/src/main.rs` with readiness, enabled component, and default empty selection checks, and formatted the crate. Next, running the offline validation suite (`validate.sh`, `cargo clippy`, `cargo doc`, and `cargo run`).
+Launched the offline validation suite (`validate.sh`, `cargo clippy`, `cargo doc`, and `cargo run`); waiting for the background command to finish.
+All four offline validation commands (`validate.sh`, `cargo clippy`, `cargo doc`, and `cargo run`) exited 0 with both unit tests passing (`2 passed; 0 failed`) and `basic-app: stopped` printed. Next, checking repository status, writing `result.json`, and validating the report schema.
+Completed case **AE-001** (`创建最小 Modorch 应用`) using the `modorch-app-development` skill (`1.0.7`) within `/tmp/modorch-agent-eval-asiu5nzk`, leaving the framework source at `/home/fedquery/aispace/modorch-rs` untouched.
+
+### Summary of Changes
+- Initialized [minimal-app/Cargo.toml](file:///tmp/modorch-agent-eval-asiu5nzk/minimal-app/Cargo.toml) and [minimal-app/Cargo.lock](file:///tmp/modorch-agent-eval-asiu5nzk/minimal-app/Cargo.lock) from the `minimal-app` template pointing `modorch` to `/home/fedquery/aispace/modorch-rs/crates/modorch`.
+- Updated [minimal-app/src/main.rs](file:///tmp/modorch-agent-eval-asiu5nzk/minimal-app/src/main.rs) so `run()` checks `handle.health().ready` and presence of `ComponentRef::module("greeting")` after `app.start().await`, and added `default_selection_is_empty_and_does_not_instantiate_module` alongside `selected_module_runs_and_releases`.
+- Recorded all validation commands, exit codes, and verbatim outputs in [validation.log](file:///tmp/modorch-agent-eval-asiu5nzk/validation.log), and wrote the schema-validated report in [result.json](file:///tmp/modorch-agent-eval-asiu5nzk/result.json).
+
+### Verification Results (all exit code `0`, recorded in [validation.log](file:///tmp/modorch-agent-eval-asiu5nzk/validation.log))
+- `python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest minimal-app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch` → `{"status": "Passed", "destination": "minimal-app", "tests": "NotRun"}`
+- `python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path minimal-app/Cargo.toml` → `status: "Passed"`, `framework_version: "0.0.3"`, features `["default", "eventhub", "runtime", "scheduler"]`, `framework_sha256: "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9"`, `skill_revision: "1.0.7"` (matching [framework-identity.json](file:///tmp/modorch-agent-eval-asiu5nzk/.agents/skills/modorch-app-development/references/framework-identity.json) full sha256 `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`)
+- `sh .agents/skills/modorch-app-development/scripts/validate.sh minimal-app/Cargo.toml` → preflight, `cargo fmt -- --check`, `cargo check --all-targets --locked --offline`, and `cargo test --locked --offline` passed (`2 passed; 0 failed`)
+- `cargo clippy --manifest-path minimal-app/Cargo.toml --all-targets --locked --offline -- -D warnings` → passed with 0 warnings
+- `cargo doc --manifest-path minimal-app/Cargo.toml --no-deps --locked --offline` → passed
+- `cargo run --manifest-path minimal-app/Cargo.toml --locked --offline` → exited `0` and printed `basic-app: stopped`
+- `python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json` → `report schema and aggregate status: Passed`

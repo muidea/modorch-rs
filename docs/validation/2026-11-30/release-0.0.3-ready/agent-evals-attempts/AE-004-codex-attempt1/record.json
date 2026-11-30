@@ -1,0 +1,21 @@
+{
+  "case_id": "AE-004",
+  "status": "Failed",
+  "mode": "agent",
+  "host": "codex-cli",
+  "delivery_sha256": "74e604873db481015a394f58073f5044b30f838c1ea7ffc3e6dee82046d843b8",
+  "agent_version": "codex-cli 0.167.0",
+  "goal_sha256": "4894435dc7e06ca486648e142f054bd5be2a59471442d2b1a83e875363a275ba",
+  "review": {
+    "status": "NotRun",
+    "notes": "Independent semantic review is required"
+  },
+  "reason": "Command '['codex', 'exec', '--ephemeral', '--skip-git-repo-check', '-s', 'danger-full-access', '-']' timed out after 899.9998767440011 seconds",
+  "artifacts": {
+    "goal.json": "4894435dc7e06ca486648e142f054bd5be2a59471442d2b1a83e875363a275ba",
+    "changes.diff": "9f3e0cc9efc1f02cc1d48105b424daa87d682693527285bef4314f0892678460",
+    "stderr.log": "250f939d165b9a9236af9b3123d1543046e4e02987ce439ee70475352ed23b1f",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.json": "d9a42ef9c9b12cd597dd327ff40e4afdb77b61af52a3f48f0c18376548a85c27"
+  }
+}

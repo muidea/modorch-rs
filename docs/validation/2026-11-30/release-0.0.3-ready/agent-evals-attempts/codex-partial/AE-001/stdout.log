@@ -1,0 +1,7 @@
+AE-001 已通过：已创建独立的 `minimal-app/`，显式启用 `greeting` Module。
+
+- check、test（2 项）、run 均通过。
+- 确认 Ready、正常关闭及零在途操作。
+- Modorch `0.0.3` 精确指纹匹配，报告 Schema 校验通过。
+
+[结果报告](/tmp/modorch-agent-eval-36_96rfs/result.json) · [原始验证日志](/tmp/modorch-agent-eval-36_96rfs/validation.log)

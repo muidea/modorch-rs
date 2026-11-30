@@ -1,0 +1,7 @@
+已完成 AE-001，结果为 **Passed**。
+
+独立应用已显式启用 `greeting` Module；框架指纹匹配，check、test、run、Clippy 和文档构建均通过。
+
+- [应用与运行说明](/tmp/modorch-agent-eval-v3sc5xg1/minimal-app/README.md)
+- [result.json](/tmp/modorch-agent-eval-v3sc5xg1/result.json)
+- [原始验证日志](/tmp/modorch-agent-eval-v3sc5xg1/validation.log)，含修复前的格式检查失败记录。

@@ -1,0 +1,126 @@
+=== COMMAND: python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest minimal-app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch ===
+{"status": "Passed", "destination": "minimal-app", "tests": "NotRun"}
+=== EXIT CODE: 0 ===
+
+=== COMMAND: python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path minimal-app/Cargo.toml ===
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9",
+  "skill_revision": "1.0.7"
+}
+=== EXIT CODE: 0 ===
+
+=== COMMAND: sh .agents/skills/modorch-app-development/scripts/validate.sh minimal-app/Cargo.toml ===
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9",
+  "skill_revision": "1.0.7"
+}
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+    Checking pin-project-lite v0.2.17
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.21
+   Compiling syn v2.0.117
+    Checking once_cell v1.21.4
+   Compiling thiserror v2.0.18
+   Compiling serde_json v1.0.149
+    Checking tracing-core v0.1.36
+    Checking itoa v1.0.17
+    Checking memchr v2.8.0
+    Checking futures-task v0.3.32
+    Checking futures-core v0.3.32
+    Checking slab v0.4.12
+    Checking semver v1.0.27
+    Checking futures-sink v0.3.32
+    Checking bytes v1.11.1
+   Compiling tokio-macros v2.6.1
+   Compiling thiserror-impl v2.0.18
+    Checking tokio v1.50.0
+   Compiling tracing-attributes v0.1.31
+   Compiling futures-macro v0.3.32
+    Checking tracing v0.1.44
+    Checking modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+    Checking futures-util v0.3.32
+   Compiling async-trait v0.1.89
+    Checking modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+    Checking tokio-util v0.7.19
+    Checking modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+    Checking modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+    Checking modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+    Checking modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+    Checking modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-asiu5nzk/minimal-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.76s
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling tokio v1.50.0
+   Compiling tracing-core v0.1.36
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.21
+   Compiling memchr v2.8.0
+   Compiling itoa v1.0.17
+   Compiling serde_json v1.0.149
+   Compiling tracing v0.1.44
+   Compiling thiserror v2.0.18
+   Compiling futures-core v0.3.32
+   Compiling futures-task v0.3.32
+   Compiling semver v1.0.27
+   Compiling slab v0.4.12
+   Compiling futures-util v0.3.32
+   Compiling modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+   Compiling bytes v1.11.1
+   Compiling futures-sink v0.3.32
+   Compiling modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+   Compiling tokio-util v0.7.19
+   Compiling modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+   Compiling modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+   Compiling modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+   Compiling modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+   Compiling modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-asiu5nzk/minimal-app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.69s
+     Running unittests src/main.rs (minimal-app/target/debug/deps/modorch_minimal_template-08cd9b1e22e4db94)
+
+running 2 tests
+test default_selection_is_empty_and_does_not_instantiate_module ... ok
+test selected_module_runs_and_releases ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+=== EXIT CODE: 0 ===
+
+=== COMMAND: cargo clippy --manifest-path minimal-app/Cargo.toml --all-targets --locked --offline -- -D warnings ===
+    Checking modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-asiu5nzk/minimal-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+=== EXIT CODE: 0 ===
+
+=== COMMAND: cargo doc --manifest-path minimal-app/Cargo.toml --no-deps --locked --offline ===
+ Documenting modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-asiu5nzk/minimal-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s
+   Generated /tmp/modorch-agent-eval-asiu5nzk/minimal-app/target/doc/modorch_minimal_template/index.html
+=== EXIT CODE: 0 ===
+
+=== COMMAND: cargo run --manifest-path minimal-app/Cargo.toml --locked --offline ===
+   Compiling modorch-minimal-template v0.0.3 (/tmp/modorch-agent-eval-asiu5nzk/minimal-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.01s
+     Running `minimal-app/target/debug/modorch-minimal-template`
+basic-app: stopped
+=== EXIT CODE: 0 ===
+
+=== COMMAND: python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json ===
+report schema and aggregate status: Passed
+=== EXIT CODE: 0 ===

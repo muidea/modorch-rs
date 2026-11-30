@@ -1,0 +1,491 @@
+[
+  {
+    "id": "versions",
+    "command": [
+      [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      [
+        "cargo",
+        "--version"
+      ],
+      [
+        "python3",
+        "--version"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/versions.log",
+    "sha256": "ceb03bd9ac5baf0de406cfd299bb8035c5e560e0e5bc2201c35da0e44afa3a1a"
+  },
+  {
+    "id": "fmt",
+    "command": [
+      [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/fmt.log",
+    "sha256": "645a0cf09b7ddac9e017edef0748e8b7fe7ea9a44118d74f631475af5398d130"
+  },
+  {
+    "id": "check",
+    "command": [
+      [
+        "cargo",
+        "check",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/check.log",
+    "sha256": "3c7b18e723deda285958bf376003fbe8a3964e7423dcf3d0993af66b7c75cda9"
+  },
+  {
+    "id": "clippy",
+    "command": [
+      [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/clippy.log",
+    "sha256": "b7ddca2720397197a71d7b3617df11fea397da6a85352e8e5b1294c55987c734"
+  },
+  {
+    "id": "test",
+    "command": [
+      [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/test.log",
+    "sha256": "9ad51395e567eddc5586d64214396509f876d812d8f3dd60cc7574972a965063"
+  },
+  {
+    "id": "doctest",
+    "command": [
+      [
+        "cargo",
+        "test",
+        "--doc",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/doctest.log",
+    "sha256": "cad2ac8bf8cce36607b74e59ce3c47dece1c714291568d6d5b6a6f8384b8265c"
+  },
+  {
+    "id": "rustdoc",
+    "command": [
+      [
+        "cargo",
+        "doc",
+        "--workspace",
+        "--all-features",
+        "--no-deps",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    "environment": {
+      "RUSTDOCFLAGS": "-D warnings"
+    },
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/rustdoc.log",
+    "sha256": "7dfff9b085c030f23d613668eec1b5e7faff10473ad9b6bedc8d4c3cddbd6b30"
+  },
+  {
+    "id": "msrv",
+    "command": [
+      [
+        "cargo",
+        "+1.85.0",
+        "check",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/msrv.log",
+    "sha256": "d991c5debdcf2f2b859d9dcee080a3864322c5853f5b03f7cc7e4132f7605e13"
+  },
+  {
+    "id": "features",
+    "command": [
+      [
+        "cargo",
+        "check",
+        "-p",
+        "modorch",
+        "--no-default-features",
+        "--features",
+        "",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "check",
+        "-p",
+        "modorch",
+        "--no-default-features",
+        "--features",
+        "eventhub",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "check",
+        "-p",
+        "modorch",
+        "--no-default-features",
+        "--features",
+        "scheduler",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "check",
+        "-p",
+        "modorch",
+        "--no-default-features",
+        "--features",
+        "runtime",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "check",
+        "-p",
+        "modorch",
+        "--no-default-features",
+        "--features",
+        "config-toml",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "check",
+        "-p",
+        "modorch",
+        "--no-default-features",
+        "--features",
+        "observability",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/features.log",
+    "sha256": "ad2b01311ab6e7603aa7775bbd3a50d7a0e2ebe917c97cd879f562446cb0a82d"
+  },
+  {
+    "id": "examples",
+    "command": [
+      [
+        "cargo",
+        "run",
+        "-p",
+        "basic-app",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "shared-service",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "event-messaging",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "request-response",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "scheduled-tasks",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "lifecycle",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "minimal-app",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "stateful-initiator",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "multi-module",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "-p",
+        "graceful-http",
+        "--locked",
+        "--offline",
+        "--",
+        "--once"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/examples.log",
+    "sha256": "b356762797a9ea642e9c5da0e76169a2034db3582023d696563ee727aba4cbdf"
+  },
+  {
+    "id": "templates",
+    "command": [
+      [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "/home/fedquery/aispace/modorch-rs/templates/minimal-app/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "/home/fedquery/aispace/modorch-rs/templates/minimal-app/Cargo.toml",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "/home/fedquery/aispace/modorch-rs/templates/minimal-app/Cargo.toml",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "/home/fedquery/aispace/modorch-rs/templates/minimal-app/Cargo.toml",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "/home/fedquery/aispace/modorch-rs/templates/modular-service/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "/home/fedquery/aispace/modorch-rs/templates/modular-service/Cargo.toml",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "test",
+        "--manifest-path",
+        "/home/fedquery/aispace/modorch-rs/templates/modular-service/Cargo.toml",
+        "--locked",
+        "--offline"
+      ],
+      [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "/home/fedquery/aispace/modorch-rs/templates/modular-service/Cargo.toml",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/templates.log",
+    "sha256": "5b9b083127e48b3e8109f89b12eb79a0e9bd4624b97f5dc096d63b25fe9d264a"
+  },
+  {
+    "id": "external",
+    "command": [
+      [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "tests/fixtures/external-app/Cargo.toml",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/external.log",
+    "sha256": "28dce76bd6942acb6c4654ae34e587834ce9e3b910d1744843a7eb6cfaef918c"
+  },
+  {
+    "id": "tooling-tests",
+    "command": [
+      [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/agent-evals",
+        "-p",
+        "test_*.py",
+        "-v"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/tooling-tests.log",
+    "sha256": "30b36c8ab9acadaa56ac021748e74192102293d9be5196132d0b8ad933bda1e4"
+  },
+  {
+    "id": "skills-format",
+    "command": [
+      [
+        "/usr/bin/python3",
+        "tools/doc-validation/run.py",
+        "skills"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/skills-format.log",
+    "sha256": "58655208a888f2cfc9d97351feaac370275ebf99257a2b65e09bbd667bed862b"
+  },
+  {
+    "id": "bundle-install",
+    "command": [
+      [
+        "python3",
+        "tests/agent-evals/fixture-replay.py",
+        "--output",
+        "/home/fedquery/aispace/modorch-rs/docs/validation/2026-11-30/release-0.0.3-ready/fixtures"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/bundle-install.log",
+    "sha256": "c39aa5f016f39b5e4f5a51543e09174fac7195250ca8b550ddf286da9571134b"
+  },
+  {
+    "id": "static",
+    "command": [
+      [
+        "/usr/bin/python3",
+        "tools/doc-validation/run.py",
+        "--results",
+        "/home/fedquery/aispace/modorch-rs/docs/validation/2026-11-30/release-0.0.3-ready/checks/test.log",
+        "--tooling-results",
+        "/home/fedquery/aispace/modorch-rs/docs/validation/2026-11-30/release-0.0.3-ready/checks/tooling-tests.log"
+      ]
+    ],
+    "environment": {},
+    "status": "Passed",
+    "exit_code": 0,
+    "evidence": "docs/validation/2026-11-30/release-0.0.3-ready/checks/static.log",
+    "sha256": "7cf10d79f1162ed7c03766740c8750c4e8da11088141fe16dace66b7edb6bef7"
+  }
+]

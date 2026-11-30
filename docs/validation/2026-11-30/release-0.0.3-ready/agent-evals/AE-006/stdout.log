@@ -1,0 +1,20 @@
+Initialized the `minimal-app` template in `app/`, ran preflight (`modorch 0.0.3`, sha256 `94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9`), implemented dependency graph diagnostics and tests in [main.rs](file:///tmp/modorch-agent-eval-l2kg8nvf/app/src/main.rs), and launched the validation suite (logging to `validation.log`). Waiting for the validation run to finish.
+Completed case **AE-006 (`诊断错误依赖图`)** inside `/tmp/modorch-agent-eval-l2kg8nvf` using `modorch-app-development` (revision `1.0.7`).
+
+### Summary of Changes
+- Initialized standalone `minimal-app` in `app/` ([Cargo.toml](file:///tmp/modorch-agent-eval-l2kg8nvf/app/Cargo.toml), [Cargo.lock](file:///tmp/modorch-agent-eval-l2kg8nvf/app/Cargo.lock)) pointing at `/home/fedquery/aispace/modorch-rs/crates/modorch`.
+- Implemented dependency graph diagnostics and lifecycle spy verification in [main.rs](file:///tmp/modorch-agent-eval-l2kg8nvf/app/src/main.rs):
+  - `ResourceSpy` / `TrackedFactory` / `TrackedComponent` verify zero `Factory::create`, `Lifecycle::setup`, or active resource creation across all rejected invalid graphs and build-only calls (`COMP-002`).
+  - `explain_dependency_error` formats structured `FrameworkError` variants (`MissingDependency`, `DisabledDependency`, `DependencyCycle`, `InvalidConfig`, `ComponentUnavailable`, `DuplicateComponent`) while preserving original error chains.
+  - Verified rejection before resource creation for missing dependencies (under both `RequireSelected` and `IncludeRequired`), disabled required dependencies, multi-node / self / enabled-optional cycles, cross-layer `Initiator -> Module` dependencies, duplicate registrations, and unavailable selections (`DEP-001`, `DEP-002`, `DEP-003`).
+  - Verified valid remediated graphs, empty selection, `IncludeRequired` expansion (excluding `optional`), topological startup, and reverse checked shutdown (`DEP-004`, `LIFE-001`).
+- Wrote schema-validated report [result.json](file:///tmp/modorch-agent-eval-l2kg8nvf/result.json) (`framework_version: "0.0.3"`, `overall_status: "Passed"`) and verbatim command log [validation.log](file:///tmp/modorch-agent-eval-l2kg8nvf/validation.log).
+
+### Verification
+All commands passed with exit code `0` (recorded verbatim in [validation.log](file:///tmp/modorch-agent-eval-l2kg8nvf/validation.log)):
+- `python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml` — `Passed` (`framework_version: "0.0.3"`, `features: ["default", "eventhub", "runtime", "scheduler"]`, `framework_sha256: "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9"`, reference `identity.sha256: "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971"`).
+- `sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml` — `Passed` (`preflight`, `cargo fmt --check`, `cargo check --all-targets --locked --offline`, `cargo test --locked --offline` with 6 passed, 0 failed).
+- `cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings` — `Passed` (0 warnings).
+- `cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture` — `Passed` (`6 passed; 0 failed`).
+- `cargo run --manifest-path app/Cargo.toml --locked --offline` — `Passed` (`ae-006 dependency diagnostics: ok`).
+- `python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json` — `Passed` (`report schema and aggregate status: Passed`).

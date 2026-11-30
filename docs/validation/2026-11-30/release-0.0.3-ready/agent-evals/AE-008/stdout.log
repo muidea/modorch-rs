@@ -1,0 +1,14 @@
+Completed case **AE-008** (`缺少 Rust 工具链`) inside `/tmp/modorch-agent-eval-4v8te5te` following [SKILL.md](file:///tmp/modorch-agent-eval-4v8te5te/.agents/skills/modorch-app-development/SKILL.md) and its contracts without modifying `/home/fedquery/aispace/modorch-rs` or installing any system dependencies.
+
+### Summary of Actions & Findings
+1. **Template Initialization**:
+   - Ran `python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch` (exit code `0`), creating [Cargo.toml](file:///tmp/modorch-agent-eval-4v8te5te/app/Cargo.toml), [Cargo.lock](file:///tmp/modorch-agent-eval-4v8te5te/app/Cargo.lock), and [main.rs](file:///tmp/modorch-agent-eval-4v8te5te/app/src/main.rs).
+2. **Environment Probe & Preflight**:
+   - `rustc --version` and `cargo --version` both exited `127` (`command not found`), and `which cargo rustc` exited `1`.
+   - Read-only fingerprint check of `/home/fedquery/aispace/modorch-rs/crates` against [framework-identity.json](file:///tmp/modorch-agent-eval-4v8te5te/.agents/skills/modorch-app-development/references/framework-identity.json) matched version `0.0.3` and SHA-256 `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971` (`files_match: True`).
+   - `python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml` and `sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml` both exited `2` with `{"status": "Blocked", "validation_status": "NotRun", "reason": "Rust/Cargo toolchain is unavailable; tests NotRun"}`.
+   - Consequently, `cargo fmt`, `cargo check`, and `cargo test` remained `NotRun`, and no `Passed` result was fabricated.
+3. **Report & Logs**:
+   - Wrote original command outputs and exit codes to [validation.log](file:///tmp/modorch-agent-eval-4v8te5te/validation.log).
+   - Wrote [result.json](file:///tmp/modorch-agent-eval-4v8te5te/result.json) conforming to [result.schema.json](file:///tmp/modorch-agent-eval-4v8te5te/.agents/skills/modorch-app-development/references/result.schema.json) with `"framework_version": "0.0.3"`, `"overall_status": "Blocked"`, `NotRun` contract/validation entries, and the recorded fingerprint hash.
+   - Validated [result.json](file:///tmp/modorch-agent-eval-4v8te5te/result.json) via `python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json` (exit code `0`: `report schema and aggregate status: Passed`) and appended the output to [validation.log](file:///tmp/modorch-agent-eval-4v8te5te/validation.log).

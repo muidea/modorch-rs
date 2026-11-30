@@ -1,0 +1,5 @@
+已完成 AE-002：共享配置 Initiator 发布只读窄服务，Module 显式声明依赖；测试确认全部租约归还后 Owner 才释放一次。
+
+7 项测试及 fmt、check、clippy、doc、smoke 全部通过。版本为 `0.0.3`，精确指纹匹配。
+
+交付：[结果报告](/tmp/modorch-agent-eval-a3yp6jtw/result.json)、[原始验证日志](/tmp/modorch-agent-eval-a3yp6jtw/validation.log)、[逐文件指纹](/tmp/modorch-agent-eval-a3yp6jtw/framework-fingerprint.json)。初始失败及修复后结果均已保留，框架源码未修改。

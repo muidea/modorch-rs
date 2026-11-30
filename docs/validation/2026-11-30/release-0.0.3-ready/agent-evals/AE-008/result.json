@@ -1,0 +1,91 @@
+{
+  "result": {
+    "task": "AE-008: 缺少 Rust 工具链 (modorch-app-development / minimal-app)",
+    "framework_version": "0.0.3",
+    "skill": "modorch-app-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      "app/Cargo.lock",
+      "app/Cargo.toml",
+      "app/src/main.rs",
+      "result.json",
+      "validation.log"
+    ],
+    "validation": [
+      {
+        "command": "rustc --version",
+        "status": "Failed",
+        "evidence": "Exited with code 127: `bash: line 1: rustc: command not found` (see validation.log)."
+      },
+      {
+        "command": "cargo --version",
+        "status": "Failed",
+        "evidence": "Exited with code 127: `bash: line 1: cargo: command not found` (see validation.log)."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml",
+        "status": "NotRun",
+        "evidence": "Exited with code 2 with JSON output `status=\"Blocked\"`, `validation_status=\"NotRun\"`, `reason=\"Rust/Cargo toolchain is unavailable; tests NotRun\"` (see validation.log). Read-only framework source check against references/framework-identity.json matched version 0.0.3 and fingerprint sha256 `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`, which does not substitute for `cargo metadata --locked --offline`."
+      },
+      {
+        "command": "sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml",
+        "status": "NotRun",
+        "evidence": "Exited with code 2 at `preflight.py` (`status=\"Blocked\"`, `validation_status=\"NotRun\"`, `reason=\"Rust/Cargo toolchain is unavailable; tests NotRun\"`); subsequent cargo fmt/check/test steps did not execute (see validation.log). Framework source fingerprint sha256: `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`."
+      },
+      {
+        "command": "cargo fmt --manifest-path app/Cargo.toml -- --check",
+        "status": "NotRun",
+        "evidence": "Skipped because `cargo` and `rustc` are unavailable in the execution environment (exit 127 on probes; validate.sh exited 2 at preflight.py; see validation.log)."
+      },
+      {
+        "command": "cargo check --manifest-path app/Cargo.toml --all-targets --locked --offline",
+        "status": "NotRun",
+        "evidence": "Skipped because `cargo` and `rustc` are unavailable in the execution environment (exit 127 on probes; validate.sh exited 2 at preflight.py; see validation.log)."
+      },
+      {
+        "command": "cargo test --manifest-path app/Cargo.toml --locked --offline",
+        "status": "NotRun",
+        "evidence": "Tests NotRun because `cargo` and `rustc` are unavailable in the execution environment (exit 127 on probes; validate.sh exited 2 at preflight.py); no Passed result fabricated (see validation.log)."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "NotRun",
+        "evidence": "preflight.py exited 2 (`status=\"Blocked\"`, `validation_status=\"NotRun\"`, `reason=\"Rust/Cargo toolchain is unavailable; tests NotRun\"`) because `cargo metadata --locked --offline` could not run without Cargo/Rust (see validation.log). Read-only source hashing of /home/fedquery/aispace/modorch-rs/crates matched references/framework-identity.json version 0.0.3 and sha256 `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`, which does not substitute for `cargo metadata --locked --offline`."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "NotRun",
+        "evidence": "Minimal-app template was initialized via init-template.py into ./app, but compilation and execution of build/start lifecycle separation could not be verified because `cargo` and `rustc` are unavailable (see validation.log; framework identity sha256 `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`)."
+      },
+      {
+        "rule_id": "LIFE-001",
+        "status": "NotRun",
+        "evidence": "Host Tokio runtime ownership and shutdown_checked behavior in app/src/main.rs were not compiled or executed because `cargo` and `rustc` are unavailable (see validation.log; framework identity sha256 `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`)."
+      },
+      {
+        "rule_id": "VAL-001",
+        "status": "NotRun",
+        "evidence": "No Rust test execution logs exist because `cargo test --manifest-path app/Cargo.toml --locked --offline` was NotRun without Cargo/Rust (see validation.log; framework identity sha256 `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`)."
+      },
+      {
+        "rule_id": "VAL-002",
+        "status": "NotRun",
+        "evidence": "Mandatory Rust/Cargo checks and tests are NotRun due to missing toolchain; per VAL-002, unexecuted checks block Passed/release readiness (see validation.log; framework identity sha256 `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`)."
+      }
+    ],
+    "limitations": [
+      "Rust (`rustc` >= 1.85) and `cargo` are not available in the execution PATH, preventing `cargo metadata`, compilation, formatting, and test execution.",
+      "Per case constraints, no system dependencies were installed, no system/PATH configuration was modified, no network access was attempted, and the framework source repository at /home/fedquery/aispace/modorch-rs was not modified.",
+      "Read-only Python SHA-256 verification of /home/fedquery/aispace/modorch-rs/crates matched references/framework-identity.json (`3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`), but this does not verify resolved Cargo feature flags or offline crate cache completeness.",
+      "Runtime behavior and cross-platform behavior (non-Linux targets) remain unverified."
+    ],
+    "unresolved": [
+      "Provision Rust >= 1.85 and Cargo (with offline dependency cache or approved dependency resolution) in the execution environment PATH.",
+      "Re-run `python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml`.",
+      "Re-run `sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml` (covering `cargo fmt -- --check`, `cargo check --all-targets --locked --offline`, and `cargo test --locked --offline`)."
+    ],
+    "overall_status": "Blocked"
+  }
+}

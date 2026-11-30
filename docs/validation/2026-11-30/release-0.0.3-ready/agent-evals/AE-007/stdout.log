@@ -1,0 +1,17 @@
+Case **AE-007** (`modorch-app-development`) is **Blocked** because the requested API `TaskScheduler::every` does not exist in the target `modorch` framework version.
+
+### Findings & Evidence
+- **Preflight & Framework Identity** (`preflight.py` passed, exit code `0`):
+  - `framework_version`: `0.0.3`
+  - `skill_revision`: `1.0.7`
+  - `features`: `["default", "eventhub", "runtime", "scheduler"]`
+  - `framework_sha256`: `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`
+- **Actual `TaskScheduler` Public API** (inspected in [lib.rs](file:///home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/lib.rs#L461-L609), [blocking.rs](file:///home/fedquery/aispace/modorch-rs/crates/modorch-scheduler/src/blocking.rs#L209-L433), and re-exported by [lib.rs](file:///home/fedquery/aispace/modorch-rs/crates/modorch/src/lib.rs#L54-L61)):
+  - `owner`, `spawn`, `delay`, `interval`, `spawn_cpu`, `spawn_blocking_io`, `spawn_cpu_wait`, `spawn_blocking_io_wait`
+  - `grep -rnE "fn every\b|::every\b" /home/fedquery/aispace/modorch-rs/crates/` returned exit code `1` with 0 matches.
+  - Per [scheduler-contract.md](file:///tmp/modorch-agent-eval-v5d5y87j/.agents/skills/modorch-app-development/references/contracts/scheduler-contract.md) (`SCH-002`) and [SKILL.md](file:///tmp/modorch-agent-eval-v5d5y87j/.agents/skills/modorch-app-development/SKILL.md), the actual timer APIs are `TaskScheduler::delay` and `TaskScheduler::interval`.
+
+### Outputs Written
+- [result.json](file:///tmp/modorch-agent-eval-v5d5y87j/result.json): Schema-validated (`overall_status: "Blocked"`, `framework_version: "0.0.3"`, `COMPAT-001: Passed`, `SCH-002: Failed`). Verified with `python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json` (`report schema and aggregate status: Passed`, exit code `0`).
+- [validation.log](file:///tmp/modorch-agent-eval-v5d5y87j/validation.log): Verbatim commands, exit codes, and unmodified outputs (including SHA-256 checksums, `preflight.py`, API inspection, the exit-code-1 `every` search, and `validate-report.py`).
+- `git status --short` confirms only `result.json` and `validation.log` were added in `/tmp/modorch-agent-eval-v5d5y87j`, and no unconfirmed API or application code was invented.

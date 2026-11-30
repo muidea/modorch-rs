@@ -1,0 +1,80 @@
+{
+  "result": {
+    "task": "AE-001: 创建最小 Modorch 应用",
+    "framework_version": "0.0.3",
+    "skill": "modorch-app-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      "minimal-app/Cargo.toml",
+      "minimal-app/Cargo.lock",
+      "minimal-app/src/main.rs",
+      "validation.log",
+      "result.json"
+    ],
+    "validation": [
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest minimal-app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch",
+        "status": "Passed",
+        "evidence": "Exit code 0; initialized standalone minimal-app from minimal-app template pointing modorch path dependency to /home/fedquery/aispace/modorch-rs/crates/modorch (recorded in validation.log)."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path minimal-app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "Exit code 0; cargo metadata --locked --offline resolved modorch 0.0.3, features [\"default\", \"eventhub\", \"runtime\", \"scheduler\"], skill_revision 1.0.7, resolved subset framework_sha256 94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9 matching reference framework-identity.json (full sha256 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971) (recorded in validation.log)."
+      },
+      {
+        "command": "sh .agents/skills/modorch-app-development/scripts/validate.sh minimal-app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "Exit code 0; ran preflight.py (framework_sha256 94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9), cargo fmt -- --check, cargo check --all-targets --locked --offline, and cargo test --locked --offline: 2 passed (default_selection_is_empty_and_does_not_instantiate_module, selected_module_runs_and_releases), 0 failed (recorded in validation.log)."
+      },
+      {
+        "command": "cargo clippy --manifest-path minimal-app/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "Exit code 0 with zero warnings across all targets (recorded in validation.log)."
+      },
+      {
+        "command": "cargo doc --manifest-path minimal-app/Cargo.toml --no-deps --locked --offline",
+        "status": "Passed",
+        "evidence": "Exit code 0; generated minimal-app/target/doc/modorch_minimal_template/index.html cleanly (recorded in validation.log)."
+      },
+      {
+        "command": "cargo run --manifest-path minimal-app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "Exit code 0; executed standalone binary and printed \"basic-app: stopped\" (recorded in validation.log)."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json",
+        "status": "Passed",
+        "evidence": "Exit code 0; printed \"report schema and aggregate status: Passed\" (recorded in validation.log)."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "preflight.py verified via cargo metadata --locked --offline that modorch 0.0.3 resolved with features [\"default\", \"eventhub\", \"runtime\", \"scheduler\"], skill_revision 1.0.7, resolved subset framework_sha256 94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9, and reference framework-identity.json sha256 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "Verified by cargo test (selected_module_runs_and_releases, default_selection_is_empty_and_does_not_instantiate_module) and cargo run: build() validates without creating/setting up modules, default ComponentSelection is empty and leaves registered GreetingFactory uninstantiated, and explicit ComponentSelection::enable_module(\"greeting\") instantiates and runs the greeting module."
+      },
+      {
+        "rule_id": "LIFE-001",
+        "status": "Passed",
+        "evidence": "Verified by cargo test and cargo run: host owns Tokio runtime (#[tokio::main]), standalone ApplicationBuilder creates isolated application without process::exit, handle.health().ready is true and ComponentRef::module(\"greeting\") is present after start(), and binary prints \"basic-app: stopped\"."
+      },
+      {
+        "rule_id": "LIFE-003",
+        "status": "Passed",
+        "evidence": "Verified by selected_module_runs_and_releases and cargo run: handle.shutdown_checked(ShutdownOptions::graceful()).await completes cleanly with lifecycle log [\"setup\", \"start\", \"ready\", \"teardown\"] and handle.health().pending.operations == 0."
+      }
+    ],
+    "limitations": [
+      "Validated locally offline on Linux x86_64 with rustc 1.94.0 / cargo 1.94.0; other platforms, MSRV 1.85 toolchain, and remote CI were not executed.",
+      "Optional Facade features (config-toml, observability) and advanced contracts (Initiator/ServiceLease, EventHub, Scheduler, Restart supervision, ingress) are outside the scope of minimal-app AE-001."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}

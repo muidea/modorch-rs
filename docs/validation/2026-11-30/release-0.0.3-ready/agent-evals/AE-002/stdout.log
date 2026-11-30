@@ -1,0 +1,23 @@
+Started the full validation suite (`preflight.py`, `validate.sh`, `cargo fmt --check`, `cargo check`, `cargo clippy`, `cargo test`, and `cargo run`) and am waiting for it to finish before recording `result.json`.
+Completed case **AE-002** (`modorch-module-development`, `modorch` `0.0.3`, fingerprint `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971`) strictly within `/tmp/modorch-agent-eval-yujd766u`.
+
+### Changes Implemented
+- Initialized standalone application in [app/](file:///tmp/modorch-agent-eval-yujd766u/app/Cargo.toml) using `init-template.py --template module-template --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch` (keeping [Cargo.toml](file:///tmp/modorch-agent-eval-yujd766u/app/Cargo.toml) and [Cargo.lock](file:///tmp/modorch-agent-eval-yujd766u/app/Cargo.lock) unmodified for `--locked --offline`).
+- Updated [application.toml](file:///tmp/modorch-agent-eval-yujd766u/app/config/application.toml) to explicitly enable `[initiators.shared-config]` (with `namespace = "orders"`, `max_retries = 3`) and `[modules.config-consumer]` alongside the template's `settings` and `echo` components.
+- Implemented in [main.rs](file:///tmp/modorch-agent-eval-yujd766u/app/src/main.rs):
+  - `SharedConfigView`: narrow read-only service interface (`namespace()`, `max_retries()`).
+  - `SharedConfigFactory` & `SharedConfigInitiator`: validates config without side effects (`validate_config`), constructs the resource during `Lifecycle::setup`, publishes `SharedConfigView` as `Owned` via `ServicePublisher::publish` in `export_services`, and releases the owner resource in `Lifecycle::teardown`.
+  - `ConfigConsumerFactory`, `ConfigConsumer`, & `ConfigConsumerHandler`: declares `requires: [ComponentRef::initiator("shared-config")]`, acquires `ServiceHandle<SharedConfigView>` during `setup`, and acquires a `ServiceLease<SharedConfigView>` per `config/read/v1` request.
+  - 7 `#[tokio::test]` cases covering integration, empty default selection / build-time non-instantiation, disabled dependency rejection, `AccessDenied` for undeclared readers, invalid config rejection before instantiation, and lease-barrier enforcement (`held_service_lease_blocks_owner_teardown_until_returned` and `inflight_handler_service_lease_blocks_owner_teardown_until_handler_completes`).
+- Wrote [validation.log](file:///tmp/modorch-agent-eval-yujd766u/validation.log) and [result.json](file:///tmp/modorch-agent-eval-yujd766u/result.json).
+
+### Verification Results
+All checks passed and their verbatim commands/outputs are recorded in [validation.log](file:///tmp/modorch-agent-eval-yujd766u/validation.log):
+- `python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml` — `Passed` (`framework_version: "0.0.3"`, `framework_sha256: "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971"`).
+- `sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml` — exited 0 (`7 passed; 0 failed`).
+- `cargo fmt --manifest-path app/Cargo.toml -- --check` — exited 0.
+- `cargo check --manifest-path app/Cargo.toml --all-targets --locked --offline` — exited 0.
+- `cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings` — exited 0.
+- `cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture` — exited 0 (`7 passed; 0 failed`).
+- `cargo run --manifest-path app/Cargo.toml --locked --offline` — exited 0 (`modular-service: hello 42, orders:checkout:retries=3, ticks>=2, drained`).
+- `python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json` — exited 0 (`report schema and aggregate status: Passed`).

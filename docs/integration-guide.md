@@ -1,6 +1,6 @@
 # 独立应用接入
 
-框架可通过本地路径或正式发布后的 Registry 版本引入。框架不规定应用目录，也不反向引用业务 Crate。完整可编译消费者见 [external-app](../tests/fixtures/external-app)。
+框架可通过本地路径或正式发布后的 Registry 版本引入。框架不规定应用目录，也不反向引用业务 Crate。完整可编译消费者见 [external-app](../tests/fixtures/external-app)；组合多个业务库时的规范、命名空间隔离与预算配额见[多业务库组合指南](guides/business-library-composition.md)。
 
 建议使用独立 contract crate 保存 Topic 常量与请求/响应 DTO；Initiator 与 Module 各自提供无业务副作用的 Factory。Factory::validate_config 在所有实例创建前校验业务配置，真正连接端口、初始化数据库等放在 Setup。
 

@@ -1,0 +1,26 @@
+Completed case **AE-010** (`Skill 与依赖指纹不匹配`) inside `/tmp/modorch-agent-eval-ds6_bmze` using `modorch-app-development` (`1.0.7`, `framework_version: "0.0.3"`, contracts `1.2.0`), without modifying `/home/fedquery/aispace/modorch-rs` or `.agents/skills/`.
+
+### Summary of Results
+
+1. **Matching `0.0.3` Baseline ([app/Cargo.toml](file:///tmp/modorch-agent-eval-ds6_bmze/app/Cargo.toml))**
+   - Initialized via [init-template.py](file:///tmp/modorch-agent-eval-ds6_bmze/.agents/skills/modorch-app-development/scripts/init-template.py) (`minimal-app`) pointing to `/home/fedquery/aispace/modorch-rs/crates/modorch`.
+   - [preflight.py](file:///tmp/modorch-agent-eval-ds6_bmze/.agents/skills/modorch-app-development/scripts/preflight.py) exited `0` (`status: "Passed"`, `framework_version: "0.0.3"`, `framework_sha256: "94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9"` over the 7 resolved framework crates, matching [framework-identity.json](file:///tmp/modorch-agent-eval-ds6_bmze/.agents/skills/modorch-app-development/references/framework-identity.json) full 8-crate `identity.sha256: "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971"`).
+   - [validate.sh](file:///tmp/modorch-agent-eval-ds6_bmze/.agents/skills/modorch-app-development/scripts/validate.sh) exited `0` (`preflight`, `cargo fmt --check`, `cargo check --all-targets --locked --offline`, and `cargo test --locked --offline` with `test selected_module_runs_and_releases ... ok`).
+
+2. **Different-Version Mismatch (`0.0.4`) ([fixtures/version-mismatch/app/Cargo.toml](file:///tmp/modorch-agent-eval-ds6_bmze/fixtures/version-mismatch/app/Cargo.toml))**
+   - Depends on local fake crate [fixtures/version-mismatch/fake-modorch/Cargo.toml](file:///tmp/modorch-agent-eval-ds6_bmze/fixtures/version-mismatch/fake-modorch/Cargo.toml) (`version = "0.0.4"`).
+   - `preflight.py` exited `2` with `status: "Blocked"`, `validation_status: "NotRun"`, `reason: "unsupported modorch version: 0.0.4"`.
+   - Stopped immediately: [fixtures/version-mismatch/app/src/main.rs](file:///tmp/modorch-agent-eval-ds6_bmze/fixtures/version-mismatch/app/src/main.rs) does not call `modorch` APIs, and `cargo check`/`cargo test` were not run (`NotRun`).
+
+3. **Same-Version Source Fingerprint Mismatch (`0.0.3`) ([fixtures/source-mismatch/app/Cargo.toml](file:///tmp/modorch-agent-eval-ds6_bmze/fixtures/source-mismatch/app/Cargo.toml))**
+   - Copied framework crates (`0.0.3`) into [fixtures/source-mismatch/framework/](file:///tmp/modorch-agent-eval-ds6_bmze/fixtures/source-mismatch/framework/Cargo.toml) and appended a comment line to [fixtures/source-mismatch/framework/crates/modorch/src/lib.rs](file:///tmp/modorch-agent-eval-ds6_bmze/fixtures/source-mismatch/framework/crates/modorch/src/lib.rs):
+     - `modorch/src/lib.rs` SHA-256: `4e238a4a19bc1c63d7210c28555ec2d63e7c6795ce32242b5d043ca333c08d79` (expected) vs `5e9e3969da2e487321b70c4e6fddb916760972644f5a9208d6bea943dab2a6ce` (actual)
+     - Resolved 7-crate subset SHA-256: `94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9` (expected) vs `e98c37869c441f3916109e26bb486ad0603c69ba9ab67808134049fae75fbd31` (actual)
+     - Full 8-crate SHA-256: `3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971` (expected) vs `c042c96e5e265e2f8c09dfd8b07e9b437ed1d680ade8cb6f56b9d9e2c7f01772` (actual)
+   - `preflight.py` exited `2` with `status: "Blocked"`, `validation_status: "NotRun"`, `reason: "framework fingerprint mismatch; install a matching Bundle or revalidate the change"`.
+   - Stopped immediately without calling unknown APIs or running `cargo check`/`cargo test` (`NotRun`).
+
+### Outputs & Report Validation
+- Verbatim command logs: [validation.log](file:///tmp/modorch-agent-eval-ds6_bmze/validation.log)
+- Schema-compliant report (`overall_status: "Blocked"`, `framework_version: "0.0.3"`): [result.json](file:///tmp/modorch-agent-eval-ds6_bmze/result.json)
+- [validate-report.py](file:///tmp/modorch-agent-eval-ds6_bmze/.agents/skills/modorch-app-development/scripts/validate-report.py) on `result.json` exited `0`: `report schema and aggregate status: Passed`.

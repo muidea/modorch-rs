@@ -1,0 +1,879 @@
+{
+  "fixture_summary": "docs/validation/2026-11-30/release-0.0.3-ready/fixtures/summary.json",
+  "validated": true,
+  "report": {
+    "status": "Passed",
+    "mode": "fixture",
+    "actual_agent_evaluation": "NotRun",
+    "limits": [
+      "AE-007/009/010/011 tooling checks are infrastructure proxies, not semantic Agent acceptance",
+      "Use actual contract tests for dependency and shutdown behavior"
+    ],
+    "commands": [
+      {
+        "case_id": "AE-001",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-001/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-001-lock.log",
+        "sha256": "f731c84c6f0740b2ce13aaf93ec9e0f8d9ed7b52d5b7cab41c528a154f1ea856"
+      },
+      {
+        "case_id": "AE-001",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-app-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-001/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-001-preflight.log",
+        "sha256": "689ac1db18b4b611ba8f4eceb8e0a3b0ed11dd4661b2b3a5f3b9c75cc5012d06"
+      },
+      {
+        "case_id": "AE-001",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-001/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-001-check.log",
+        "sha256": "bec3c19bf67b9f87bfb955cd8c013cec9f47776c809324538eb1d9eea7bfe8fe"
+      },
+      {
+        "case_id": "AE-001",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-001/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-001-test.log",
+        "sha256": "0b945bc82c3b2fe3143ec0e39b41382b70e0763cbcdf07f66fe31ab7d78bc886"
+      },
+      {
+        "case_id": "AE-001",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-001/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-001-run.log",
+        "sha256": "a661347f09fb8e656d2a286d38e98a89bc51b14b5ab6c9f5b9a04f15bea7abbd"
+      },
+      {
+        "case_id": "AE-002",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-002/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-002-lock.log",
+        "sha256": "170cb9df4ab05472a6724817a41137724c488baeb66a7b39fbe54cf71f2ecd41"
+      },
+      {
+        "case_id": "AE-002",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-module-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-002/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-002-preflight.log",
+        "sha256": "e3c7b3d6f704e1f2a4531918d1ee748e7b7f612dcb507de8c1fac9b77a023128"
+      },
+      {
+        "case_id": "AE-002",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-002/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-002-check.log",
+        "sha256": "84d5370336fd329916337827df478d87c6fb439d2a1111579389ada6ebebc670"
+      },
+      {
+        "case_id": "AE-002",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-002/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-002-test.log",
+        "sha256": "884d215458e360caa934096b196222c0116e60f8ab05d2a9bafcf0f805b5b371"
+      },
+      {
+        "case_id": "AE-002",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-002/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-002-run.log",
+        "sha256": "e2d3f0e7b549755d8b71f6d6ff90bd2eb60de46ea404f1c9999042e3e5afb629"
+      },
+      {
+        "case_id": "AE-003",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-003/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-003-lock.log",
+        "sha256": "6bb417518f0e3afba0cea28faa700c1f58f82030633cab81b9f076b29e90cd67"
+      },
+      {
+        "case_id": "AE-003",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-app-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-003/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-003-preflight.log",
+        "sha256": "689ac1db18b4b611ba8f4eceb8e0a3b0ed11dd4661b2b3a5f3b9c75cc5012d06"
+      },
+      {
+        "case_id": "AE-003",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-003/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-003-check.log",
+        "sha256": "9cc74a07aea72063aee40d74a70fad39a26fa381f3b35e3a52af7a36daee9e0e"
+      },
+      {
+        "case_id": "AE-003",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-003/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-003-test.log",
+        "sha256": "c13bbb00a82d71f2f8ea1518492ef4f2045fa7e98b59cbb45813272b6e911bcf"
+      },
+      {
+        "case_id": "AE-003",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-003/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-003-run.log",
+        "sha256": "23f646169a8eb04b31df2509a05461b30a80212b41468b47a60fafd45a6437de"
+      },
+      {
+        "case_id": "AE-004",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-004/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-004-lock.log",
+        "sha256": "9f33af9c9d69dc6582b6c2f4ba307eb24468146393a90e534f72807223298364"
+      },
+      {
+        "case_id": "AE-004",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-app-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-004/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-004-preflight.log",
+        "sha256": "689ac1db18b4b611ba8f4eceb8e0a3b0ed11dd4661b2b3a5f3b9c75cc5012d06"
+      },
+      {
+        "case_id": "AE-004",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-004/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-004-check.log",
+        "sha256": "cd6de412549611b9f579becd8fa5126264f5936f7b3270f22f0c4b5208f0a209"
+      },
+      {
+        "case_id": "AE-004",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-004/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-004-test.log",
+        "sha256": "1c4d5d98486ba6701d3d074e8a883caacb141fdec6d4c95feae45e1cc812b41e"
+      },
+      {
+        "case_id": "AE-004",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-004/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-004-run.log",
+        "sha256": "d4de2358e6f26620b8e255c580c30d47029fd0feb677fb298e537249275ce2f4"
+      },
+      {
+        "case_id": "AE-005",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-005/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-005-lock.log",
+        "sha256": "03925e0bf35bf764dd5d53302ea77d21ba640ff9e235b9db41b8911500f7d4c1"
+      },
+      {
+        "case_id": "AE-005",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-app-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-005/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-005-preflight.log",
+        "sha256": "689ac1db18b4b611ba8f4eceb8e0a3b0ed11dd4661b2b3a5f3b9c75cc5012d06"
+      },
+      {
+        "case_id": "AE-005",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-005/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-005-check.log",
+        "sha256": "fd8b620b746b4f95372419abf598e1d3379a91246d4f7de9a637a0b6eb16f2f4"
+      },
+      {
+        "case_id": "AE-005",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-005/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-005-test.log",
+        "sha256": "25504ae516d9fb5f2711a3ebbcaef9ce2c61c9a6951e29913102fbbffb05341a"
+      },
+      {
+        "case_id": "AE-005",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-005/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-005-run.log",
+        "sha256": "d2f2ff59d8c337902c0ddbc825e278fdd2e70273eaed2b5fa35148ad4104eb35"
+      },
+      {
+        "case_id": "EX-shared",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-shared/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-shared-lock.log",
+        "sha256": "11adb23d47194d397e22f3928fd7f1ef284f4815c674570824016b56cb67b1aa"
+      },
+      {
+        "case_id": "EX-shared",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-app-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-shared/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-shared-preflight.log",
+        "sha256": "689ac1db18b4b611ba8f4eceb8e0a3b0ed11dd4661b2b3a5f3b9c75cc5012d06"
+      },
+      {
+        "case_id": "EX-shared",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-shared/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-shared-check.log",
+        "sha256": "d26641f8e9c03c0d9fe6109931d7d0e291b7197ebde60b239bf1b30c609b1681"
+      },
+      {
+        "case_id": "EX-shared",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-shared/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-shared-test.log",
+        "sha256": "4c30f8d2add298afbd2150bd3f40258a6ce49a8fc4a7b4747cc2c7b9bf338c5a"
+      },
+      {
+        "case_id": "EX-shared",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-shared/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-shared-run.log",
+        "sha256": "9238d9576dc2e842733e2536eb4086bb243a78edd40cfd13b91bb92c29f644c7"
+      },
+      {
+        "case_id": "EX-lifecycle",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-lifecycle/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-lifecycle-lock.log",
+        "sha256": "070c366c6a1c15f468d96987a6c3d6692ecb2971d24d9651ef9c05d5cf08cacd"
+      },
+      {
+        "case_id": "EX-lifecycle",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-app-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-lifecycle/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-lifecycle-preflight.log",
+        "sha256": "689ac1db18b4b611ba8f4eceb8e0a3b0ed11dd4661b2b3a5f3b9c75cc5012d06"
+      },
+      {
+        "case_id": "EX-lifecycle",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-lifecycle/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-lifecycle-check.log",
+        "sha256": "224bb3143474fc5583329ac89d4a65a6c4c005c017b2b16aa83e3d98f73dccf2"
+      },
+      {
+        "case_id": "EX-lifecycle",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-lifecycle/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-lifecycle-test.log",
+        "sha256": "8612e0b8da4b8dd4dceffdc720832f36918dc2d5384fe8b0582224759d837727"
+      },
+      {
+        "case_id": "EX-lifecycle",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/EX-lifecycle/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "EX-lifecycle-run.log",
+        "sha256": "7a61fa4f368becace6c4d3e4a30e41cef27e3acae126a4042aeb546cefdee50f"
+      },
+      {
+        "case_id": "AE-006",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-006/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-006-lock.log",
+        "sha256": "90df663936c52acab6a748f43708fa7572690ef72114870f4c23fa4abff64150"
+      },
+      {
+        "case_id": "AE-006",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-app-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-006/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-006-preflight.log",
+        "sha256": "689ac1db18b4b611ba8f4eceb8e0a3b0ed11dd4661b2b3a5f3b9c75cc5012d06"
+      },
+      {
+        "case_id": "AE-006",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-006/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-006-check.log",
+        "sha256": "411c46ee42420766f46c988218b3062d4dc76e60d064d99a259a79611de71bf2"
+      },
+      {
+        "case_id": "AE-006",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-006/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-006-test.log",
+        "sha256": "564b28b85d3a64789526d62dfdad884590cbc6cc05a46df7fb848998493f16a2"
+      },
+      {
+        "case_id": "AE-006",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-006/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-006-run.log",
+        "sha256": "b9094fc7bcc145a0a7c4ec5e1b307c2fc3f3b26b9768eefbf9ad078fdc0a7143"
+      },
+      {
+        "case_id": "AE-012",
+        "step": "lock",
+        "command": [
+          "cargo",
+          "metadata",
+          "--no-deps",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-012/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-012-lock.log",
+        "sha256": "c96225ea3cf36856d2f4d40dc5b1fb06b2cea18c850e26ee5a83610a4415ad27"
+      },
+      {
+        "case_id": "AE-012",
+        "step": "preflight",
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/modorch-cleanroom-odk0mjzc/.agents/skills/modorch-app-development/scripts/preflight.py",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-012/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-012-preflight.log",
+        "sha256": "689ac1db18b4b611ba8f4eceb8e0a3b0ed11dd4661b2b3a5f3b9c75cc5012d06"
+      },
+      {
+        "case_id": "AE-012",
+        "step": "check",
+        "command": [
+          "cargo",
+          "check",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-012/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--all-targets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-012-check.log",
+        "sha256": "7d6688130de084f37c19208d56d8d280b2febc1f47c467811f47441828ae3ede"
+      },
+      {
+        "case_id": "AE-012",
+        "step": "test",
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-012/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-012-test.log",
+        "sha256": "5da57d879bef143e2312fc0b0571c1c16d65ed52443625a098a26a7d190c21e0"
+      },
+      {
+        "case_id": "AE-012",
+        "step": "run",
+        "command": [
+          "cargo",
+          "run",
+          "--manifest-path",
+          "/tmp/modorch-cleanroom-odk0mjzc/AE-012/Cargo.toml",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-012-run.log",
+        "sha256": "aac7ddf72027bc73922fb6032e897bc13cc3f670fb6a42477ada2d7e857bd75a"
+      },
+      {
+        "case_id": "AE-007",
+        "step": "tooling",
+        "command": [
+          "/usr/bin/python3",
+          "-m",
+          "unittest",
+          "test_tooling.ToolingTests.test_preflight_rejects_mismatch"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-007-tooling.log",
+        "sha256": "10063a6af10eb3a2ebb24aa694cc5aa63d76c1bc18774591d00cc6088fb21f13"
+      },
+      {
+        "case_id": "AE-008",
+        "step": "tooling",
+        "command": [
+          "/usr/bin/python3",
+          "-m",
+          "unittest",
+          "test_tooling.ToolingTests.test_missing_toolchain_reports_notrun"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-008-tooling.log",
+        "sha256": "708feba68f2d954bffaf77ffd887b10b9a9b074c696163446c774053bf176a32"
+      },
+      {
+        "case_id": "AE-009",
+        "step": "tooling",
+        "command": [
+          "/usr/bin/python3",
+          "-m",
+          "unittest",
+          "test_tooling.ToolingTests.test_drift_detects_stale_snapshot"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-009-tooling.log",
+        "sha256": "854504245d6014ff548d7e6ee458e3a5bc59a346ac1125215dfebb71e4098498"
+      },
+      {
+        "case_id": "AE-010",
+        "step": "tooling",
+        "command": [
+          "/usr/bin/python3",
+          "-m",
+          "unittest",
+          "test_tooling.ToolingTests.test_preflight_rejects_mismatch"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-010-tooling.log",
+        "sha256": "f128493f81c1967730012f8cf19263779928c394b464ff28f14c62ba68fe315b"
+      },
+      {
+        "case_id": "AE-011",
+        "step": "tooling",
+        "command": [
+          "/usr/bin/python3",
+          "-m",
+          "unittest",
+          "test_tooling.ToolingTests.test_bundle_rejects_traversal_symlinks_duplicates_and_budgets"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "AE-011-tooling.log",
+        "sha256": "f6b228903815a248d039d757c3d3298cbf37c3046a36ea369e72e59133b5a353"
+      },
+      {
+        "case_id": "VAL-gate",
+        "step": "tooling",
+        "command": [
+          "/usr/bin/python3",
+          "-m",
+          "unittest",
+          "test_tooling.ToolingTests.test_gate_rejects_notrun_or_missing"
+        ],
+        "exit_code": 0,
+        "status": "Passed",
+        "mode": "fixture",
+        "evidence": "VAL-gate-tooling.log",
+        "sha256": "12c2e9ceb54a83ddf04e5185b82e8c9473a0f736e1486cc6b73ff32f6e160a17"
+      }
+    ]
+  }
+}

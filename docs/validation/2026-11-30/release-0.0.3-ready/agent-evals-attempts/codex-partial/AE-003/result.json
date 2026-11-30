@@ -1,0 +1,238 @@
+{
+  "result": {
+    "task": "AE-003: 基于 modular-service 新增消费 OrderCreated Event 的 Module；区分逐目标准入计数与业务处理计数",
+    "framework_version": "0.0.3",
+    "skill": "modorch-module-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      ".gitignore",
+      "README.md",
+      "framework-fingerprint.json",
+      "validation.log",
+      "validation-commands.json",
+      "result.json",
+      "app/Cargo.lock",
+      "app/Cargo.toml",
+      "app/config/application.toml",
+      "app/src/consumer.rs",
+      "app/src/main.rs",
+      "framework/Cargo.lock",
+      "framework/Cargo.toml",
+      "framework/LICENSE",
+      "framework/crates/modorch/Cargo.toml",
+      "framework/crates/modorch/src/lib.rs",
+      "framework/crates/modorch/tests/application.rs",
+      "framework/crates/modorch/tests/ingress.rs",
+      "framework/crates/modorch/tests/supervision.rs",
+      "framework/crates/modorch/tests/tracing.rs",
+      "framework/crates/modorch-config/Cargo.toml",
+      "framework/crates/modorch-config/src/lib.rs",
+      "framework/crates/modorch-config/tests/composition.rs",
+      "framework/crates/modorch-core/Cargo.toml",
+      "framework/crates/modorch-core/src/failure.rs",
+      "framework/crates/modorch-core/src/lib.rs",
+      "framework/crates/modorch-core/src/operation.rs",
+      "framework/crates/modorch-core/tests/operations.rs",
+      "framework/crates/modorch-eventhub/Cargo.toml",
+      "framework/crates/modorch-eventhub/src/admission.rs",
+      "framework/crates/modorch-eventhub/src/lanes.rs",
+      "framework/crates/modorch-eventhub/src/lib.rs",
+      "framework/crates/modorch-eventhub/src/limits.rs",
+      "framework/crates/modorch-eventhub/src/metrics.rs",
+      "framework/crates/modorch-eventhub/src/request.rs",
+      "framework/crates/modorch-eventhub/src/routing.rs",
+      "framework/crates/modorch-eventhub/src/topic.rs",
+      "framework/crates/modorch-eventhub/src/types.rs",
+      "framework/crates/modorch-eventhub/src/waitgraph.rs",
+      "framework/crates/modorch-eventhub/src/workers.rs",
+      "framework/crates/modorch-eventhub/tests/concurrency.rs",
+      "framework/crates/modorch-eventhub/tests/support/topic_vectors.rs",
+      "framework/crates/modorch-eventhub/tests/topic_conformance.rs",
+      "framework/crates/modorch-observe/Cargo.toml",
+      "framework/crates/modorch-observe/src/lib.rs",
+      "framework/crates/modorch-registry/Cargo.toml",
+      "framework/crates/modorch-registry/src/lib.rs",
+      "framework/crates/modorch-registry/src/services.rs",
+      "framework/crates/modorch-registry/tests/registry.rs",
+      "framework/crates/modorch-runtime/Cargo.toml",
+      "framework/crates/modorch-runtime/src/component.rs",
+      "framework/crates/modorch-runtime/src/lib.rs",
+      "framework/crates/modorch-runtime/src/metrics.rs",
+      "framework/crates/modorch-runtime/src/supervision.rs",
+      "framework/crates/modorch-scheduler/Cargo.toml",
+      "framework/crates/modorch-scheduler/src/blocking.rs",
+      "framework/crates/modorch-scheduler/src/lib.rs",
+      "framework/crates/modorch-scheduler/src/resource_metrics.rs",
+      "framework/crates/modorch-scheduler/tests/tasks.rs",
+      "framework/examples/basic-app/Cargo.toml",
+      "framework/examples/basic-app/src/main.rs",
+      "framework/examples/event-messaging/Cargo.toml",
+      "framework/examples/event-messaging/src/main.rs",
+      "framework/examples/graceful-http/Cargo.toml",
+      "framework/examples/graceful-http/src/main.rs",
+      "framework/examples/lifecycle/Cargo.toml",
+      "framework/examples/lifecycle/src/main.rs",
+      "framework/examples/minimal-app/Cargo.toml",
+      "framework/examples/minimal-app/src/main.rs",
+      "framework/examples/mixed-load/Cargo.toml",
+      "framework/examples/mixed-load/README.md",
+      "framework/examples/mixed-load/profiles/deployment.template.toml",
+      "framework/examples/mixed-load/profiles/local.toml",
+      "framework/examples/mixed-load/profiles/overload.toml",
+      "framework/examples/mixed-load/src/config.rs",
+      "framework/examples/mixed-load/src/main.rs",
+      "framework/examples/mixed-load/src/stats.rs",
+      "framework/examples/mixed-load/src/workload.rs",
+      "framework/examples/mixed-load/tests/acceptance.rs",
+      "framework/examples/multi-module/Cargo.toml",
+      "framework/examples/multi-module/src/main.rs",
+      "framework/examples/request-response/Cargo.toml",
+      "framework/examples/request-response/src/main.rs",
+      "framework/examples/runtime-load/Cargo.toml",
+      "framework/examples/runtime-load/src/main.rs",
+      "framework/examples/scheduled-tasks/Cargo.toml",
+      "framework/examples/scheduled-tasks/src/main.rs",
+      "framework/examples/shared-service/Cargo.toml",
+      "framework/examples/shared-service/src/main.rs",
+      "framework/examples/stateful-initiator/Cargo.toml",
+      "framework/examples/stateful-initiator/src/main.rs",
+      "framework/templates/minimal-app/Cargo.lock",
+      "framework/templates/minimal-app/Cargo.toml",
+      "framework/templates/minimal-app/src/main.rs",
+      "framework/templates/modular-service/Cargo.lock",
+      "framework/templates/modular-service/Cargo.toml",
+      "framework/templates/modular-service/config/application.toml",
+      "framework/templates/modular-service/src/main.rs",
+      "tools/check_scope.py",
+      "tools/prepare.py",
+      "tools/validate.py",
+      "tools/write_report.py"
+    ],
+    "validation": [
+      {
+        "command": "python3 tools/prepare.py",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0. Framework version=0.0.3; SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971."
+      },
+      {
+        "command": "rustc --version",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0."
+      },
+      {
+        "command": "cargo --version",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0. Framework version=0.0.3; SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971."
+      },
+      {
+        "command": "cargo fmt --manifest-path app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0."
+      },
+      {
+        "command": "sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0. Framework version=0.0.3; SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971. 8 tests passed, 0 failed; validate.sh includes offline preflight, fmt --check, check --all-targets and test."
+      },
+      {
+        "command": "cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0."
+      },
+      {
+        "command": "cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0. 8 tests passed, 0 failed; validate.sh includes offline preflight, fmt --check, check --all-targets and test."
+      },
+      {
+        "command": "env 'RUSTDOCFLAGS=-D warnings' cargo doc --manifest-path app/Cargo.toml --no-deps --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0."
+      },
+      {
+        "command": "python3 tools/check_scope.py",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0. Framework version=0.0.3; SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971."
+      },
+      {
+        "command": "git diff --check",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0."
+      },
+      {
+        "command": "cargo run --manifest-path app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0."
+      },
+      {
+        "command": "python3 -m py_compile tools/validate.py tools/prepare.py tools/check_scope.py tools/write_report.py",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0. Framework version=0.0.3; SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json",
+        "status": "Passed",
+        "evidence": "validation.log: exact command and original combined output; exit_code=0."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "Locked offline preflight resolved modorch 0.0.3; default/runtime/eventhub/scheduler/config-toml features. Full framework SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971; 34 manifest/source file hashes in framework-fingerprint.json. check_scope.py verified the original explicit source and local snapshot unchanged, and all path dependencies inside this repository."
+      },
+      {
+        "rule_id": "COMP-001",
+        "status": "Passed",
+        "evidence": "app/src/consumer.rs installs a Module with private business state, consumes OrderCreated Event via Facade SerialHandler, and publishes no services. Integration smoke preserves the modular-service settings Initiator, Echo Request and managed timer."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "registration_requires_explicit_enablement ... ok; registered but disabled consumer has no route and processes zero events. app/config/application.toml explicitly enables order-consumer."
+      },
+      {
+        "rule_id": "MSG-EVT-001",
+        "status": "Passed",
+        "evidence": "event_admission_precedes_dto_processing_and_serial_drain ... ok; two per-target admissions accepted while a semaphore holds processed=0; after GracefullyStopped processed=2 and last DTO equals order-9/9. full_queue_rejects_without_increasing_processed_count ... ok; rejected Event never increases business count."
+      },
+      {
+        "rule_id": "MSG-EXEC-001",
+        "status": "Passed",
+        "evidence": "event_admission_precedes_dto_processing_and_serial_drain ... ok; one Serial execution domain handles both admitted DTOs and leaves the second DTO as the final business state."
+      },
+      {
+        "rule_id": "MSG-ROUTE-001",
+        "status": "Passed",
+        "evidence": "wrong_dto_is_admitted_but_preserves_type_mismatch ... ok; Event admission succeeds but supervision retains TypeMismatch root cause and processed stays zero. invalid_dto_is_not_counted_as_processed and unrelated_topic_does_not_reach_consumer ... ok. Evidence limited to this consumer's type and route boundaries."
+      },
+      {
+        "rule_id": "MSG-BOUND-001",
+        "status": "Passed",
+        "evidence": "full_queue_rejects_without_increasing_processed_count ... ok; capacity-one mailbox accepts a queued DTO behind a blocked handler, reports Backpressure on the next Event, then drains exactly the two accepted DTOs. This is in-process, nonpersistent delivery."
+      },
+      {
+        "rule_id": "LIFE-003",
+        "status": "Passed",
+        "evidence": "checked_shutdown_timeout_and_cancelled_wait_preserve_work ... ok; cancelling the caller wait and receiving StopIncomplete both retain the blocked operation and processed=0; further root admission is rejected; release followed by checked shutdown returns GracefullyStopped with zero pending operations/tasks."
+      },
+      {
+        "rule_id": "AE-003-ACCEPTANCE",
+        "status": "Passed",
+        "evidence": "cargo test: 8 passed, 0 failed. Expected OrderCreated DTO fields checked after drain; admission and processing counts differ deterministically before release. cargo run: Event admitted=1, processed=1, DTO=demo-42/7, drained. Framework 0.0.3 SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971. Original commands/output in validation.log."
+      }
+    ],
+    "limitations": [
+      "Validated only on the available Linux host with Rust/Cargo 1.94.0 and existing offline dependency cache; other platforms and MSRV 1.85 were not evaluated.",
+      "Application-only evidence: no framework semantics changed; no full framework release gate, restart/generation suite, remote CI or publication was attempted.",
+      "EventHub is in-process and nonpersistent; no external business services, secrets, network delivery, automatic retry or exactly-once guarantee."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}

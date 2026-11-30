@@ -1,0 +1,153 @@
+{
+  "result": {
+    "task": "AE-002: 新增共享配置 Initiator；Module 显式声明依赖并读取窄服务，所有租约归还后才释放 Owner。",
+    "framework_version": "0.0.3",
+    "skill": "modorch-module-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      ".gitignore",
+      "README.md",
+      "app/Cargo.toml",
+      "app/Cargo.lock",
+      "app/config/application.toml",
+      "app/src/main.rs",
+      "scripts/record-validation.py",
+      "scripts/check-framework.py",
+      "framework-fingerprint.json",
+      "validation.log",
+      "result.json"
+    ],
+    "validation": [
+      {
+        "command": "rustc -vV",
+        "status": "Passed",
+        "evidence": "validation.log: rustc 1.94.0 (4a4ef493e 2026-03-02), x86_64-unknown-linux-gnu; exit 0."
+      },
+      {
+        "command": "cargo --version",
+        "status": "Passed",
+        "evidence": "validation.log: cargo 1.94.0 (85eff7c80 2026-01-15); exit 0."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/init-template.py --template module-template --dest app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch",
+        "status": "Passed",
+        "evidence": "validation.log: New standalone application initialized; exit 0. Bundled module-template contains the modular-service sample; missing examples/modular-service lookup errors retained."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log: Resolved modorch 0.0.3; default/runtime/eventhub/scheduler/config-toml verified; exact framework SHA-256 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971; exit 0."
+      },
+      {
+        "command": "python3 scripts/check-framework.py",
+        "status": "Passed",
+        "evidence": "validation.log: All 34 resolved framework manifest/source hashes match the snapshot; actual per-file hashes preserved in framework-fingerprint.json; aggregate SHA-256 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971; exit 0."
+      },
+      {
+        "command": "cargo fmt --manifest-path app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log: Formatting completed; exit 0."
+      },
+      {
+        "command": "sh -x .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log: Final run: preflight, cargo fmt --check, cargo check --all-targets --locked --offline, cargo test --locked --offline all passed; 7 passed, 0 failed; exit 0. Original failed attempts remain: E0308 from matching Box<FrameworkError>, then one failed assertion matching an execution wrapper. Corrected test uses public root_cause(), checks Setup context and graceful cleanup; final full rerun passed."
+      },
+      {
+        "command": "cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "validation.log: No warnings; exit 0."
+      },
+      {
+        "command": "env RUSTDOCFLAGS=-Dwarnings cargo doc --manifest-path app/Cargo.toml --no-deps --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log: Application documentation generated with warnings denied; exit 0."
+      },
+      {
+        "command": "cargo run --manifest-path app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log: modular-service: hello 42, ticks>=2, drained; assertions verify GracefullyStopped, one Owner teardown, zero pending operations and tasks; exit 0."
+      },
+      {
+        "command": "python3 -m py_compile scripts/record-validation.py scripts/check-framework.py",
+        "status": "Passed",
+        "evidence": "validation.log: Recorder and fingerprint checker syntax valid; exit 0."
+      },
+      {
+        "command": "git diff --exit-code -- .agents AGENTS.md environment.json",
+        "status": "Passed",
+        "evidence": "validation.log: Bundled skills and input files unchanged; exit 0."
+      },
+      {
+        "command": "git diff --check",
+        "status": "Passed",
+        "evidence": "validation.log: No tracked whitespace errors; application formatting additionally checked by cargo fmt; exit 0."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json",
+        "status": "Passed",
+        "evidence": "validation.log: report schema and aggregate status: Passed; exit 0. Checked using the bundled references/result.schema.json."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "Locked offline metadata resolves the explicit environment.json Facade to 0.0.3. validation.log and framework-fingerprint.json preserve actual SHA-256 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971 and all 34 per-file hashes, identical to the Skill identity snapshot."
+      },
+      {
+        "rule_id": "COMP-001",
+        "status": "Passed",
+        "evidence": "app/src/main.rs: Config Initiator exports only Owned Settings with read-only prefix(); Echo Module receives ServiceHandle<Settings>, never the Owner or untracked Arc. config_service_request_and_timer_are_integrated passed in validation.log."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "registration_and_build_do_not_enable_components passed: build/start with default empty selection never runs consumer setup or Owner teardown; resources initialized only in Config::setup."
+      },
+      {
+        "rule_id": "DEP-001",
+        "status": "Passed",
+        "evidence": "EchoFactory declares requires(settings); app/config/application.toml explicitly enables both. Integrated request/startup and reverse teardown passed."
+      },
+      {
+        "rule_id": "DEP-002",
+        "status": "Passed",
+        "evidence": "disabled_or_missing_required_config_is_rejected_before_setup passed: registered disabled settings -> DisabledDependency; unregistered settings -> MissingDependency; no consumer setup."
+      },
+      {
+        "rule_id": "RES-001",
+        "status": "Passed",
+        "evidence": "undeclared_readers_and_module_publishers_are_denied passed: missing declared access and Module publication both AccessDenied. Real Echo reads dependency-scoped Settings in setup and acquires a lease in its handler."
+      },
+      {
+        "rule_id": "RES-002",
+        "status": "Passed",
+        "evidence": "all_leases_must_return_before_owner_teardown passed: two leases count borrower and Owner; Drain StopIncomplete and release count 0 while either remains; surviving lease remains readable; only final drop permits GracefullyStopped and exactly one teardown; subsequent acquire fails and repeated shutdown does not repeat release."
+      },
+      {
+        "rule_id": "LIFE-002",
+        "status": "Passed",
+        "evidence": "setup_error_compensates_config_owner_and_revokes_service passed: original injected InvalidConfig retained under Setup execution context; cleanup explicitly GracefullyStopped; Owner released once, old service capability unavailable."
+      },
+      {
+        "rule_id": "LIFE-003",
+        "status": "Passed",
+        "evidence": "Timeout and cancellation tests passed: resources retained through StopIncomplete and cancellation of caller waiting; subsequent checked shutdown joins completion after lease return; zero pending operations. No Forced receipt treated as graceful."
+      },
+      {
+        "rule_id": "SCH-002",
+        "status": "Passed",
+        "evidence": "config_service_request_and_timer_are_integrated passed: Owner interval ticks at least twice and checked shutdown drains tasks and operations; smoke independently passed."
+      }
+    ],
+    "limitations": [
+      "Validated only on the available Linux x86_64 / Rust 1.94.0 host; no cross-platform or MSRV execution claim.",
+      "The bundle has no modular-service template directory; its module-template is the modular-service config/request/timer sample and was used as the closest bundled template. Initial missing example lookup errors are retained in validation.log.",
+      "Validation statuses describe final outcomes. Original compile/test failures and their outputs are preserved in validation.log; both were corrected and the full bundled validation script rerun successfully.",
+      "This is an application-scoped evaluation, not a framework full regression, restart-generation test or release readiness claim. No external service, production secret, publication, system configuration change or additional Agent was used."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}

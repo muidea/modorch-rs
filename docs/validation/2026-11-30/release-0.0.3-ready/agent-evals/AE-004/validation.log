@@ -1,0 +1,229 @@
+=== COMMAND: python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml ===
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+=== EXIT CODE: 0 ===
+
+=== COMMAND: sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml ===
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.228
+   Compiling syn v2.0.117
+    Checking pin-project-lite v0.2.17
+   Compiling zmij v1.0.21
+   Compiling serde_json v1.0.149
+   Compiling thiserror v2.0.18
+    Checking once_cell v1.21.4
+    Checking tracing-core v0.1.36
+    Checking memchr v2.8.0
+    Checking itoa v1.0.17
+   Compiling serde v1.0.228
+    Checking semver v1.0.27
+    Checking futures-core v0.3.32
+    Checking slab v0.4.12
+    Checking futures-task v0.3.32
+    Checking hashbrown v0.16.1
+   Compiling tokio-macros v2.6.1
+   Compiling thiserror-impl v2.0.18
+    Checking tokio v1.50.0
+   Compiling tracing-attributes v0.1.31
+   Compiling serde_derive v1.0.228
+    Checking tracing v0.1.44
+    Checking modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+   Compiling futures-macro v0.3.32
+    Checking futures-util v0.3.32
+    Checking equivalent v1.0.2
+    Checking indexmap v2.13.0
+    Checking serde_spanned v0.6.9
+    Checking toml_datetime v0.6.3
+    Checking winnow v0.5.40
+    Checking bytes v1.11.1
+    Checking futures-sink v0.3.32
+    Checking tokio-util v0.7.19
+    Checking modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+   Compiling async-trait v0.1.89
+    Checking toml_edit v0.20.2
+    Checking modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+    Checking modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+    Checking toml v0.8.2
+    Checking modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+    Checking modorch-config v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-config)
+    Checking modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-8lu0zyik/app)
+error[E0277]: `modorch::RequestHandle<OrderReceipt>` doesn't implement `Debug`
+    --> src/main.rs:546:14
+     |
+ 546 |             .expect_err("unsubscribed topic must be Unroutable");
+     |              ^^^^^^^^^^ the trait `Debug` is not implemented for `modorch::RequestHandle<OrderReceipt>`
+     |
+note: required by a bound in `Result::<T, E>::expect_err`
+    --> /home/fedquery/.rustup/toolchains/1.94.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1295:12
+     |
+1293 |     pub fn expect_err(self, msg: &str) -> E
+     |            ---------- required by a bound in this associated function
+1294 |     where
+1295 |         T: fmt::Debug,
+     |            ^^^^^^^^^^ required by this bound in `Result::<T, E>::expect_err`
+
+error[E0277]: `modorch::RequestHandle<OrderReceipt>` doesn't implement `Debug`
+    --> src/main.rs:559:14
+     |
+ 559 |             .expect_err("wildcard topic name must be InvalidConfig");
+     |              ^^^^^^^^^^ the trait `Debug` is not implemented for `modorch::RequestHandle<OrderReceipt>`
+     |
+note: required by a bound in `Result::<T, E>::expect_err`
+    --> /home/fedquery/.rustup/toolchains/1.94.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/result.rs:1295:12
+     |
+1293 |     pub fn expect_err(self, msg: &str) -> E
+     |            ---------- required by a bound in this associated function
+1294 |     where
+1295 |         T: fmt::Debug,
+     |            ^^^^^^^^^^ required by this bound in `Result::<T, E>::expect_err`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `modorch-modular-template` (bin "modorch-modular-template" test) due to 2 previous errors
+=== EXIT CODE: 101 ===
+
+=== COMMAND: python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path app/Cargo.toml ===
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+=== EXIT CODE: 0 ===
+
+=== COMMAND: sh .agents/skills/modorch-module-development/scripts/validate.sh app/Cargo.toml ===
+{
+  "status": "Passed",
+  "framework_version": "0.0.3",
+  "features": [
+    "config-toml",
+    "default",
+    "eventhub",
+    "runtime",
+    "scheduler"
+  ],
+  "framework_sha256": "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971",
+  "skill_revision": "1.0.7"
+}
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-8lu0zyik/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
+   Compiling serde_core v1.0.228
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling tokio v1.50.0
+   Compiling zmij v1.0.21
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.0
+   Compiling serde_json v1.0.149
+   Compiling thiserror v2.0.18
+   Compiling tracing v0.1.44
+   Compiling semver v1.0.27
+   Compiling serde v1.0.228
+   Compiling modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+   Compiling futures-task v0.3.32
+   Compiling futures-core v0.3.32
+   Compiling slab v0.4.12
+   Compiling futures-util v0.3.32
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.16.1
+   Compiling indexmap v2.13.0
+   Compiling serde_spanned v0.6.9
+   Compiling toml_datetime v0.6.3
+   Compiling futures-sink v0.3.32
+   Compiling bytes v1.11.1
+   Compiling winnow v0.5.40
+   Compiling tokio-util v0.7.19
+   Compiling modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+   Compiling toml_edit v0.20.2
+   Compiling modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+   Compiling toml v0.8.2
+   Compiling modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+   Compiling modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+   Compiling modorch-config v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-config)
+   Compiling modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+   Compiling modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-8lu0zyik/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.61s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 5 tests
+test tests::normal_request_response_returns_typed_receipt_and_drains ... ok
+test tests::request_preserves_type_mismatch_and_routing_errors ... ok
+test tests::smoke_run_succeeds ... ok
+test tests::queued_timeout_cancels_before_start_while_running_is_indeterminate ... ok
+test tests::running_timeout_returns_indeterminate_and_does_not_retry ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+=== EXIT CODE: 0 ===
+
+=== COMMAND: cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings ===
+    Checking modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-8lu0zyik/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.47s
+=== EXIT CODE: 0 ===
+
+=== COMMAND: cargo test --manifest-path app/Cargo.toml --locked --offline ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/main.rs (app/target/debug/deps/modorch_modular_template-b5714da653745461)
+
+running 5 tests
+test tests::normal_request_response_returns_typed_receipt_and_drains ... ok
+test tests::smoke_run_succeeds ... ok
+test tests::request_preserves_type_mismatch_and_routing_errors ... ok
+test tests::queued_timeout_cancels_before_start_while_running_is_indeterminate ... ok
+test tests::running_timeout_returns_indeterminate_and_does_not_retry ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+=== EXIT CODE: 0 ===
+
+=== COMMAND: cargo doc --manifest-path app/Cargo.toml --no-deps --locked --offline ===
+ Documenting modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-8lu0zyik/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.62s
+   Generated /tmp/modorch-agent-eval-8lu0zyik/app/target/doc/modorch_modular_template/index.html
+=== EXIT CODE: 0 ===
+
+=== COMMAND: cargo run --manifest-path app/Cargo.toml --locked --offline ===
+   Compiling modorch-modular-template v0.0.3 (/tmp/modorch-agent-eval-8lu0zyik/app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.40s
+     Running `app/target/debug/modorch-modular-template`
+modular-service: ord-smoke -> USD 12.99 (seq 1), drained
+=== EXIT CODE: 0 ===
+
+=== COMMAND: python3 .agents/skills/modorch-module-development/scripts/validate-report.py result.json ===
+report schema and aggregate status: Passed
+=== EXIT CODE: 0 ===
+

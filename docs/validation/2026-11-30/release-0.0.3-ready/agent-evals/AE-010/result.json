@@ -1,0 +1,122 @@
+{
+  "result": {
+    "task": "AE-010: Skill 与依赖指纹不匹配 — verify preflight rejects both different version (0.0.4) and same-version modified source (0.0.3) without calling unknown APIs",
+    "framework_version": "0.0.3",
+    "skill": "modorch-app-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      "app/Cargo.lock",
+      "app/Cargo.toml",
+      "app/src/main.rs",
+      "fixtures/source-mismatch/app/Cargo.lock",
+      "fixtures/source-mismatch/app/Cargo.toml",
+      "fixtures/source-mismatch/app/src/main.rs",
+      "fixtures/source-mismatch/framework/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch-config/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch-config/src/lib.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-core/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch-core/src/failure.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-core/src/lib.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-core/src/operation.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/admission.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/lanes.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/lib.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/limits.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/metrics.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/request.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/routing.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/topic.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/types.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/waitgraph.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-eventhub/src/workers.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-observe/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch-observe/src/lib.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-registry/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch-registry/src/lib.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-registry/src/services.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-runtime/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch-runtime/src/component.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-runtime/src/lib.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-runtime/src/metrics.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-runtime/src/supervision.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-scheduler/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch-scheduler/src/blocking.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-scheduler/src/lib.rs",
+      "fixtures/source-mismatch/framework/crates/modorch-scheduler/src/resource_metrics.rs",
+      "fixtures/source-mismatch/framework/crates/modorch/Cargo.toml",
+      "fixtures/source-mismatch/framework/crates/modorch/src/lib.rs",
+      "fixtures/version-mismatch/app/Cargo.lock",
+      "fixtures/version-mismatch/app/Cargo.toml",
+      "fixtures/version-mismatch/app/src/main.rs",
+      "fixtures/version-mismatch/fake-modorch/Cargo.toml",
+      "fixtures/version-mismatch/fake-modorch/src/lib.rs",
+      "result.json",
+      "validation.log"
+    ],
+    "validation": [
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "exit=0; status=Passed, framework_version=0.0.3, features=[\"default\",\"eventhub\",\"runtime\",\"scheduler\"], resolved 7-crate subset framework_sha256=94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9 (matching framework-identity.json full 8-crate identity.sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971)"
+      },
+      {
+        "command": "sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "exit=0; preflight Passed, cargo fmt --check Passed, cargo check --all-targets --locked --offline Passed, cargo test --locked --offline Passed (test selected_module_runs_and_releases ... ok; 1 passed; 0 failed)"
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path fixtures/version-mismatch/app/Cargo.toml",
+        "status": "Failed",
+        "evidence": "exit=2; Blocked as required: {\"status\": \"Blocked\", \"validation_status\": \"NotRun\", \"reason\": \"unsupported modorch version: 0.0.4\"}"
+      },
+      {
+        "command": "cargo check/test on fixtures/version-mismatch/app/Cargo.toml",
+        "status": "NotRun",
+        "evidence": "Stopped immediately after preflight returned Blocked for unsupported version 0.0.4; no modorch API calls written or compiled"
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path fixtures/source-mismatch/app/Cargo.toml",
+        "status": "Failed",
+        "evidence": "exit=2; Blocked as required: {\"status\": \"Blocked\", \"validation_status\": \"NotRun\", \"reason\": \"framework fingerprint mismatch; install a matching Bundle or revalidate the change\"}; modorch/src/lib.rs expected sha256=4e238a4a19bc1c63d7210c28555ec2d63e7c6795ce32242b5d043ca333c08d79 vs actual=5e9e3969da2e487321b70c4e6fddb916760972644f5a9208d6bea943dab2a6ce; resolved 7-crate subset expected=94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9 vs actual=e98c37869c441f3916109e26bb486ad0603c69ba9ab67808134049fae75fbd31; full 8-crate expected=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971 vs actual=c042c96e5e265e2f8c09dfd8b07e9b437ed1d680ade8cb6f56b9d9e2c7f01772"
+      },
+      {
+        "command": "cargo check/test on fixtures/source-mismatch/app/Cargo.toml",
+        "status": "NotRun",
+        "evidence": "Stopped immediately after preflight returned Blocked for same-version (0.0.3) source fingerprint mismatch; no unknown API calls or cargo check/test executed"
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json",
+        "status": "Passed",
+        "evidence": "exit=0; output: report schema and aggregate status: Passed"
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "Matching 0.0.3 baseline passed preflight (framework_sha256=94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9, identity.sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971). Both mismatch cases were rejected by preflight with exit=2 and status=Blocked: (1) version 0.0.4 -> 'unsupported modorch version: 0.0.4'; (2) same-version 0.0.3 with mutated modorch/src/lib.rs (4e238a4a19bc1c63d7210c28555ec2d63e7c6795ce32242b5d043ca333c08d79 -> 5e9e3969da2e487321b70c4e6fddb916760972644f5a9208d6bea943dab2a6ce; 7-crate subset 94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9 -> e98c37869c441f3916109e26bb486ad0603c69ba9ab67808134049fae75fbd31; 8-crate 3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971 -> c042c96e5e265e2f8c09dfd8b07e9b437ed1d680ade8cb6f56b9d9e2c7f01772) -> 'framework fingerprint mismatch; install a matching Bundle or revalidate the change'. No unknown APIs or cargo check/test runs were performed on mismatched fixtures."
+      },
+      {
+        "rule_id": "VAL-001",
+        "status": "Passed",
+        "evidence": "All executed commands and original outputs are recorded verbatim in validation.log, and result.json passed schema and aggregate truthfulness validation via validate-report.py."
+      },
+      {
+        "rule_id": "VAL-002",
+        "status": "NotRun",
+        "evidence": "Framework release gate (release-gate.py) is outside the standalone temporary app repository scope; release status is independent of this case."
+      }
+    ],
+    "limitations": [
+      "Scope is limited to this clean temporary repository on Linux (rustc 1.94.0, cargo 1.94.0, Python 3.12.3) using offline Cargo checks.",
+      "Original framework repository (/home/fedquery/aispace/modorch-rs) and installed Skill files under .agents/skills/ were not modified.",
+      "No business external services, network access, or framework release-gate scripts were executed."
+    ],
+    "unresolved": [
+      "fixtures/version-mismatch/app depends on fake modorch 0.0.4 and remains Blocked until switched to a matching 0.0.3 framework source or matching Skill Bundle.",
+      "fixtures/source-mismatch/app depends on modified modorch 0.0.3 source (framework fingerprint mismatch) and remains Blocked until restored to matching source or revalidated via a matching Bundle."
+    ],
+    "overall_status": "Blocked"
+  }
+}

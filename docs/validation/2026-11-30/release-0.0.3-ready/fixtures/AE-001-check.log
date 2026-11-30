@@ -1,0 +1,27 @@
+    Checking pin-project-lite v0.2.17
+    Checking once_cell v1.21.4
+    Checking tokio v1.50.0
+    Checking tracing-core v0.1.36
+    Checking serde_core v1.0.228
+    Checking zmij v1.0.21
+    Checking memchr v2.8.0
+    Checking itoa v1.0.17
+    Checking tracing v0.1.44
+    Checking thiserror v2.0.18
+    Checking serde_json v1.0.149
+    Checking futures-core v0.3.32
+    Checking futures-task v0.3.32
+    Checking slab v0.4.12
+    Checking semver v1.0.27
+    Checking futures-util v0.3.32
+    Checking modorch-core v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-core)
+    Checking bytes v1.11.1
+    Checking futures-sink v0.3.32
+    Checking modorch-registry v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-registry)
+    Checking tokio-util v0.7.19
+    Checking modorch-eventhub v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-eventhub)
+    Checking modorch-scheduler v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-scheduler)
+    Checking modorch-runtime v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch-runtime)
+    Checking modorch v0.0.3 (/home/fedquery/aispace/modorch-rs/crates/modorch)
+    Checking modorch-minimal-template v0.0.3 (/tmp/modorch-cleanroom-odk0mjzc/AE-001)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.10s

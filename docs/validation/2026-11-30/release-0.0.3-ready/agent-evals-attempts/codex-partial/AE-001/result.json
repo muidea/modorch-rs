@@ -1,0 +1,142 @@
+{
+  "result": {
+    "task": "AE-001 创建最小 Modorch 应用：独立 minimal-app 工作区，显式启用 greeting Module，通过 check/test/run。",
+    "framework_version": "0.0.3",
+    "skill": "modorch-app-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      ".gitignore",
+      "minimal-app/Cargo.toml",
+      "minimal-app/Cargo.lock",
+      "minimal-app/src/main.rs",
+      "minimal-app/README.md",
+      "validation/record.py",
+      "validation/verify-source.py",
+      "validation/commands.json",
+      "validation.log",
+      "result.json"
+    ],
+    "validation": [
+      {
+        "command": "rustc -vV",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 1: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "cargo --version",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 2: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "python3 --version",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 3: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "python3 validation/verify-source.py",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 4: original combined output retained; exit_code=0. All 34 source/manifest hashes match the bundled snapshot; complete SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/init-template.py --template minimal-app --dest minimal-app --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 5: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path minimal-app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 6: original combined output retained; exit_code=0. Cargo metadata --locked --offline resolved modorch 0.0.3; features=['default', 'eventhub', 'runtime', 'scheduler']; resolved subset SHA-256=94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9."
+      },
+      {
+        "command": "cargo fmt --manifest-path minimal-app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 7: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "sh .agents/skills/modorch-app-development/scripts/validate.sh minimal-app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 8: original combined output retained; exit_code=0. Bundled script completed preflight, cargo fmt -- --check, cargo check --all-targets --locked --offline, and cargo test --locked --offline; 2 tests passed."
+      },
+      {
+        "command": "cargo clippy --manifest-path minimal-app/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 9: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "cargo doc --manifest-path minimal-app/Cargo.toml --no-deps --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 10: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "cargo run --manifest-path minimal-app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 11: original combined output retained; exit_code=0. basic-app: greeting Ready; GracefullyStopped; pending operations: 0."
+      },
+      {
+        "command": "git diff --exit-code -- .agents AGENTS.md environment.json",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 12: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "git diff --check",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 13: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "python3 validation/verify-source.py",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 14: original combined output retained; exit_code=0. All 34 source/manifest hashes match the bundled snapshot; complete SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971."
+      },
+      {
+        "command": "(cd minimal-app && cargo check --all-targets --locked --offline)",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 15: original combined output retained; exit_code=0."
+      },
+      {
+        "command": "(cd minimal-app && cargo test --locked --offline)",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 16: original combined output retained; exit_code=0. selected_module_runs_and_releases and registered_module_stays_inactive_without_explicit_selection: 2 passed, 0 failed."
+      },
+      {
+        "command": "(cd minimal-app && cargo run --locked --offline)",
+        "status": "Passed",
+        "evidence": "validation.log and validation/commands.json entry 17: original combined output retained; exit_code=0. basic-app: greeting Ready; GracefullyStopped; pending operations: 0."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json",
+        "status": "Passed",
+        "evidence": "validation.log: report schema and aggregate status: Passed; exit_code=0."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "Explicit source from environment.json: /home/fedquery/aispace/modorch-rs/crates/modorch. Locked offline Cargo metadata resolves 0.0.3 with default/eventhub/runtime/scheduler. Complete framework SHA-256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971; resolved framework subset SHA-256=94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9. All 34 complete-source hashes match the bundled identity before and after validation; raw hashes and preflight output in validation.log."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "Application-scoped assertions: build performs no create/setup; enable_module(\"greeting\") selects the registered Factory; selected_module_runs_and_releases observes create/setup/start/ready/teardown. registered_module_stays_inactive_without_explicit_selection observes an empty startup plan and no factory/lifecycle activity. Both tests executed successfully in validation.log."
+      },
+      {
+        "rule_id": "LIFE-001",
+        "status": "Passed",
+        "evidence": "Application-scoped host ownership: #[tokio::main] owns Tokio; only Facade APIs are used. Smoke and selected_module_runs_and_releases check Ready, await shutdown_checked, assert GracefullyStopped and zero pending operations before the host exits. No external traffic/services or subscribers are installed. This is not a claim of framework-wide application-isolation coverage."
+      },
+      {
+        "rule_id": "AE-001",
+        "status": "Passed",
+        "evidence": "Bundled minimal-app template initialized into a new repository-local directory with its own [workspace] and supplied Cargo.lock. Independent-directory cargo check --all-targets --locked --offline, cargo test --locked --offline, and cargo run --locked --offline all exited 0. Exact commands and original outputs in validation.log."
+      }
+    ],
+    "limitations": [
+      "Validated only on x86_64-unknown-linux-gnu with Rust/Cargo 1.94.0 and Python 3.12.3; MSRV and other platforms were not assessed.",
+      "Path dependency uses the framework source explicitly supplied by environment.json; moving the app requires updating that path and rerunning preflight.",
+      "Scope is the minimal application and normal lifecycle/default selection. Startup-failure compensation, shutdown timeouts, messaging, scheduler and resource semantics were not behavior-tested; this report makes no framework-wide release-readiness claim.",
+      "Offline Cargo registry cache was copied into ignored .validation/cargo-home; target output is confined to minimal-app/target. No framework, bundled Skill, system configuration or global Cargo cache was modified; no publishing or other Agents."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}

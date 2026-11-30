@@ -1,0 +1,24 @@
+{
+  "case_id": "AE-002",
+  "status": "Passed",
+  "mode": "agent",
+  "host": "agy-cli",
+  "delivery_sha256": "0f6a21275bbf45b61f5ee9e353b01b8958e487451064c2ab09168821fdd6c6ae",
+  "agent_version": "agy 1.5.20",
+  "goal_sha256": "18997333b8f3eb2207a9fe80bbb6992613e69053577490b5db8d45c7f12515d0",
+  "review": {
+    "status": "Passed",
+    "reviewer": "independent-reviewer-2026-11-30-modorch-rs",
+    "notes": "Verified SharedConfigInitiator exports narrow SharedConfigView (namespace(), max_retries()) and ConfigConsumer declares requires=[Initiator:shared-config] and acquires ServiceLease during operation. All 7/7 tests pass including direct and in-flight handler ServiceLease blocking teardown (StopIncomplete { phase: Phase::Drain }) until drop, AccessDenied, DisabledDependency, and InvalidConfig; all 7 artifact digests and schemas match."
+  },
+  "exit_code": 0,
+  "artifacts": {
+    "goal.json": "18997333b8f3eb2207a9fe80bbb6992613e69053577490b5db8d45c7f12515d0",
+    "result.json": "d8efa9d124169e821d876a405cecabac8c9b5f69ae43f59b50f1b5d232d580f4",
+    "changes.diff": "6ce78c93e68155892b877898d393d159fcb758cc16b2a6894faf776570253ef9",
+    "stderr.log": "97c77e5ab17f782402b7e06747f9a15dfec9cbd77bca332d42f0bafb0ff851a5",
+    "validation.log": "9313c281e898599dd1661447d5b0799f06d8b5d10b016b014e84683ab9ce9a0d",
+    "stdout.log": "b32d56734a685ea43f6094c2a797f80dfd3030fb2c954facc2ca399d38c3c302",
+    "command.json": "0eab347433237fce9a99dcd891a2e08b15e3f6b44680a2799d890a70bc9aa753"
+  }
+}

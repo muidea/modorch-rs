@@ -1,0 +1,23 @@
+Running the offline validation suite (`preflight.py`, `validate.sh`, `cargo clippy`, `cargo doc`, `cargo test`, and `cargo run`) and capturing the outputs to [validation.log](file:///tmp/modorch-agent-eval-786wo1jm/validation.log). Waiting for completion.
+Fixed the test helper in [main.rs](file:///tmp/modorch-agent-eval-786wo1jm/modular-service/src/main.rs) to construct the test `ComponentSelection` via `modorch::config::CompositionConfig`, formatted with `cargo fmt`, and re-launched the full validation suite to [validation.log](file:///tmp/modorch-agent-eval-786wo1jm/validation.log). Waiting for completion.
+Completed **AE-005 (新增周期任务)** strictly inside `/tmp/modorch-agent-eval-786wo1jm` using the `modorch-module-development` skill (`1.0.7`) against `modorch` `0.0.3`.
+
+### Summary of Implementation
+- **Template & Configuration**:
+  - Initialized standalone `modular-service` from `module-template` pointing to `/home/fedquery/aispace/modorch-rs/crates/modorch`.
+  - Enabled `[modules.periodic_worker]` with `period_ms = 10` in [application.toml](file:///tmp/modorch-agent-eval-786wo1jm/modular-service/config/application.toml).
+- **Periodic Module & Lifecycle ([main.rs](file:///tmp/modorch-agent-eval-786wo1jm/modular-service/src/main.rs))**:
+  - Implemented `PeriodicWorkerFactory` (`validate_config` rejects `period_ms == 0`, non-integers, or unknown keys at `build` time with `FrameworkError::InvalidConfig` and zero factory `create` calls; `descriptor()` declares `requires` on `ComponentRef::initiator("settings")`).
+  - Implemented `PeriodicWorker` using `ctx.tasks.interval` with explicit `IntervalSpec { period: self.period, policy: TickPolicy::SkipIfRunning }`, acquiring `ServiceHandle<Settings>` in `setup` and holding `ServiceLease<Settings>` across each tick, cancelling `TimerHandle` in `begin_shutdown`, awaiting `timer.wait().await` in `quiesce`, and releasing `settings` in `teardown`.
+  - Updated `Echo` to store and cooperatively cancel/wait its `TimerHandle` during shutdown, and updated `run()` to verify both `echo/value/v1` and `periodic_worker` execution followed by `shutdown_checked` draining `pending.operations == 0`, `tasks == 0`, `timers == 0`, and empty `owners`.
+  - Added 6 integration tests covering: integrated run, `SkipIfRunning` overlap prevention, explicit `TimerHandle::cancel` + `wait`, cooperative cancellation on `shutdown_checked`, `StopIncomplete` timeout retaining `ServiceLease` until tick exit, and build-time config rejection.
+
+### Validation Results
+All 8 commands recorded verbatim in [validation.log](file:///tmp/modorch-agent-eval-786wo1jm/validation.log) exited with code `0`, and [result.json](file:///tmp/modorch-agent-eval-786wo1jm/result.json) passed schema/aggregate validation:
+- `preflight.py`: `status: "Passed"`, `framework_version: "0.0.3"`, `framework_sha256: "3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971"`, `skill_revision: "1.0.7"`
+- `validate.sh`: Passed (`preflight`, `cargo fmt --check`, `cargo check --all-targets --locked --offline`, `cargo test --locked --offline`)
+- `cargo clippy --all-targets --locked --offline -- -D warnings`: Passed
+- `cargo doc --no-deps --locked --offline`: Passed
+- `cargo test --locked --offline -- --nocapture`: `6 passed; 0 failed; 0 ignored`
+- `cargo run --locked --offline`: `modular-service: hello 42, periodic_ticks>=2, tasks=0, timers=0, drained`
+- `validate-report.py result.json`: `report schema and aggregate status: Passed`

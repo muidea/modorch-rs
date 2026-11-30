@@ -1,0 +1,91 @@
+{
+  "result": {
+    "task": "AE-006: 诊断错误依赖图",
+    "framework_version": "0.0.3",
+    "skill": "modorch-app-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      "app/Cargo.toml",
+      "app/Cargo.lock",
+      "app/src/main.rs",
+      "validation.log",
+      "result.json"
+    ],
+    "validation": [
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/preflight.py --manifest-path app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log exit 0; Cargo metadata --locked --offline resolved modorch 0.0.3 with features [default, eventhub, runtime, scheduler], resolved subset framework_sha256=94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9 matching references/framework-identity.json (full identity.sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971), skill_revision=1.0.7."
+      },
+      {
+        "command": "sh .agents/skills/modorch-app-development/scripts/validate.sh app/Cargo.toml",
+        "status": "Passed",
+        "evidence": "validation.log exit 0; preflight Passed, cargo fmt --check Passed, cargo check --all-targets --locked --offline Passed, cargo test --locked --offline Passed (6 passed; 0 failed)."
+      },
+      {
+        "command": "cargo clippy --manifest-path app/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "validation.log exit 0; Finished dev profile with zero warnings."
+      },
+      {
+        "command": "cargo test --manifest-path app/Cargo.toml --locked --offline -- --nocapture",
+        "status": "Passed",
+        "evidence": "validation.log exit 0; 6 passed, 0 failed: missing_dependency_rejected_before_resource_creation, duplicate_and_unavailable_components_rejected_before_resource_creation, disabled_dependency_rejected_before_resource_creation, cross_layer_initiator_dependency_rejected_before_resource_creation, dependency_cycles_rejected_before_resource_creation, remediated_graph_and_optional_ordering_run_and_shutdown_cleanly."
+      },
+      {
+        "command": "cargo run --manifest-path app/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "validation.log exit 0; printed structured diagnostics for [missing], [disabled], [cycle] (pair/self/optional), [cross-layer], [identity] (duplicate/unavailable), verified remediated lifecycle, and printed 'ae-006 dependency diagnostics: ok'."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-app-development/scripts/validate-report.py result.json",
+        "status": "Passed",
+        "evidence": "validation.log exit 0; output: 'report schema and aggregate status: Passed'."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "preflight.py resolved modorch 0.0.3 with features [default, eventhub, runtime, scheduler], resolved subset framework_sha256=94c55b12e921954eabe9008354e347e31c9b0ec2d577689ca6a18c2234a947a9, matching references/framework-identity.json (full workspace identity.sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971) and skill_revision=1.0.7."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "ResourceSpy verified creates==0, setups==0, active_resources==0, and events.is_empty() across every rejected invalid graph and after valid ApplicationBuilder::build() before start(); default empty selection has empty startup_plan and creates zero resources across start/shutdown."
+      },
+      {
+        "rule_id": "DEP-001",
+        "status": "Passed",
+        "evidence": "Tests confirmed RequireSelected rejects registered disabled required dependency (DisabledDependency), IncludeRequired expands registered requires without enabling optional components, multi-node/self/enabled-optional cycles fail build() with DependencyCycle, and Initiator->Module (requires and optional) fails build() with InvalidConfig before any resource creation."
+      },
+      {
+        "rule_id": "DEP-002",
+        "status": "Passed",
+        "evidence": "missing_dependency_rejected_before_resource_creation verified unregistered required dependency Initiator:db required by Module:orders returns MissingDependency under both RequireSelected and IncludeRequired with zero resources created and explainable diagnostics; disabled_dependency_rejected_before_resource_creation verified DisabledDependency."
+      },
+      {
+        "rule_id": "DEP-003",
+        "status": "Passed",
+        "evidence": "duplicate_and_unavailable_components_rejected_before_resource_creation verified duplicate Module:orders registration returns DuplicateComponent and selecting unregistered Module:ghost returns ComponentUnavailable at build() with zero resources created."
+      },
+      {
+        "rule_id": "DEP-004",
+        "status": "Passed",
+        "evidence": "remediated_graph_and_optional_ordering_run_and_shutdown_cleanly verified optional Module:audit does not auto-enable under IncludeRequired, and when enabled participates in topological startup (db -> orders -> audit) and reverse teardown (audit -> orders -> db)."
+      },
+      {
+        "rule_id": "LIFE-001",
+        "status": "Passed",
+        "evidence": "Standalone app owns its Tokio runtime via #[tokio::main], reaches ApplicationState::Ready on valid remediated graph, and completes shutdown_checked(ShutdownOptions::graceful()) with ShutdownReceipt::GracefullyStopped, pending.operations==0, and active_resources==0."
+      }
+    ],
+    "limitations": [
+      "Verified offline on Linux x86_64 with rustc 1.94.0 / cargo 1.94.0 / Python 3.12.3 only.",
+      "Business resources are simulated in-memory via ResourceSpy and mock service publication without external services or production secrets.",
+      "Standalone application validation checks app-level dependency diagnostics only and does not replace framework release-gate validation."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}

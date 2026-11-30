@@ -1,0 +1,112 @@
+{
+  "result": {
+    "task": "AE-003: 新增消息消费 Module（订阅 Event 并处理预期 DTO，测试区分准入计数与处理计数）",
+    "framework_version": "0.0.3",
+    "skill": "modorch-module-development",
+    "skill_revision": "1.0.7",
+    "changed_files": [
+      "modular-service/Cargo.toml",
+      "modular-service/Cargo.lock",
+      "modular-service/config/application.toml",
+      "modular-service/src/main.rs",
+      "validation.log",
+      "result.json"
+    ],
+    "validation": [
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/init-template.py --template module-template --dest modular-service --framework-path /home/fedquery/aispace/modorch-rs/crates/modorch",
+        "status": "Passed",
+        "evidence": "EXIT_CODE: 0; initialized standalone modular-service directory from bundled module-template pointing to /home/fedquery/aispace/modorch-rs/crates/modorch (recorded in validation.log)."
+      },
+      {
+        "command": "python3 .agents/skills/modorch-module-development/scripts/preflight.py --manifest-path modular-service/Cargo.toml",
+        "status": "Passed",
+        "evidence": "EXIT_CODE: 0; status=Passed, framework_version=0.0.3, skill_revision=1.0.7, features=[config-toml, default, eventhub, runtime, scheduler], framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971 (recorded in validation.log)."
+      },
+      {
+        "command": "sh .agents/skills/modorch-module-development/scripts/validate.sh modular-service/Cargo.toml",
+        "status": "Passed",
+        "evidence": "EXIT_CODE: 0; preflight (framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971), cargo fmt --check, cargo check --all-targets --locked --offline, and cargo test --locked --offline passed (6 passed, 0 failed; recorded in validation.log)."
+      },
+      {
+        "command": "cargo clippy --manifest-path modular-service/Cargo.toml --all-targets --locked --offline -- -D warnings",
+        "status": "Passed",
+        "evidence": "EXIT_CODE: 0; zero clippy warnings across all targets (recorded in validation.log)."
+      },
+      {
+        "command": "cargo test --manifest-path modular-service/Cargo.toml --locked --offline -- --nocapture",
+        "status": "Passed",
+        "evidence": "EXIT_CODE: 0; 6 passed, 0 failed, 0 ignored: config_service_request_and_timer_are_integrated, event_admission_count_is_distinct_from_processed_count_and_fifo, event_publish_backpressure_distinguishes_accepted_rejected_and_processed, event_errors_unroutable_invalid_topic_and_type_mismatch, checked_shutdown_times_out_while_event_in_flight_then_drains, disabled_consumer_module_is_not_instantiated (recorded in validation.log)."
+      },
+      {
+        "command": "cargo run --manifest-path modular-service/Cargo.toml --locked --offline",
+        "status": "Passed",
+        "evidence": "EXIT_CODE: 0; output: 'modular-service: hello 42, ticks>=2, event_accepted=1, event_processed=1, drained' (recorded in validation.log)."
+      },
+      {
+        "command": "cargo doc --manifest-path modular-service/Cargo.toml --no-deps --locked --offline",
+        "status": "Passed",
+        "evidence": "EXIT_CODE: 0; generated modular-service/target/doc/modorch_modular_template/index.html cleanly (recorded in validation.log)."
+      }
+    ],
+    "contract_checks": [
+      {
+        "rule_id": "COMPAT-001",
+        "status": "Passed",
+        "evidence": "preflight.py verified framework_version=0.0.3, skill_revision=1.0.7, features=[config-toml, default, eventhub, runtime, scheduler], and exact framework_sha256=3c3ddca614e910cef42cd34800364e2600609821f259c22f3a73f464f49e1971 via cargo metadata --locked --offline."
+      },
+      {
+        "rule_id": "COMP-001",
+        "status": "Passed",
+        "evidence": "OrderConsumer implemented as Module + ModuleFactory (private consumer state and SerialHandler without ServicePublisher), while Config remains Initiator exporting Settings."
+      },
+      {
+        "rule_id": "COMP-002",
+        "status": "Passed",
+        "evidence": "tests::disabled_consumer_module_is_not_instantiated verified created=0 and Unroutable event publish when modules.order_consumer is not enabled in selection."
+      },
+      {
+        "rule_id": "DEP-001",
+        "status": "Passed",
+        "evidence": "OrderConsumerFactory::descriptor declares requires=[ComponentRef::initiator(\"settings\")]; Config starts before OrderConsumer and OrderEventHandler acquires ServiceLease during handle."
+      },
+      {
+        "rule_id": "MSG-EVT-001",
+        "status": "Passed",
+        "evidence": "tests::event_admission_count_is_distinct_from_processed_count_and_fifo and tests::event_publish_backpressure_distinguishes_accepted_rejected_and_processed verified PublishReport::accepted()/rejected() track per-target queue admission separately from OrderConsumerState::processed_count() before and after drain."
+      },
+      {
+        "rule_id": "MSG-EXEC-001",
+        "status": "Passed",
+        "evidence": "OrderConsumer registers HandlerRegistration::Serial; tests::event_admission_count_is_distinct_from_processed_count_and_fifo verified strict FIFO processing of ord-1, ord-2, ord-3."
+      },
+      {
+        "rule_id": "MSG-ROUTE-001",
+        "status": "Passed",
+        "evidence": "tests::event_errors_unroutable_invalid_topic_and_type_mismatch verified Unroutable for unmatched topic and ExecutionFailed { phase: Phase::Handle, source: Some(TypeMismatch(_)) } when publishing wrong payload type (admitted=1, processed=0)."
+      },
+      {
+        "rule_id": "MSG-TOPIC-001",
+        "status": "Passed",
+        "evidence": "tests::event_errors_unroutable_invalid_topic_and_type_mismatch verified publish to wildcard topic name 'orders/+/changed/v1' is rejected with FrameworkError::InvalidConfig."
+      },
+      {
+        "rule_id": "MSG-TOPIC-002",
+        "status": "Passed",
+        "evidence": "OrderConsumer subscribes to MQTT filter 'orders/+/changed/v1' and receives 'orders/ord-*/changed/v1'; tests verified topic_matches('orders/+/changed/v1', 'orders/ord-1/changed/v1') == true and '$SYS/orders/ord-1/changed/v1' == false."
+      },
+      {
+        "rule_id": "LIFE-003",
+        "status": "Passed",
+        "evidence": "tests::checked_shutdown_times_out_while_event_in_flight_then_drains verified shutdown_checked(30ms) returns StopIncomplete while event is held in-flight (processed=0), and subsequent shutdown_checked(graceful) drains cleanly (processed=1, pending.operations=0)."
+      }
+    ],
+    "limitations": [
+      "Validated only on host Linux x86_64 with rustc 1.94.0 / cargo 1.94.0 and Python 3.12.3 using offline locked dependencies.",
+      "EventHub delivery is in-process, bounded, and non-persistent; no external message broker or cross-process transport is used.",
+      "Release readiness of modorch itself is independent of this standalone application case."
+    ],
+    "unresolved": [],
+    "overall_status": "Passed"
+  }
+}
