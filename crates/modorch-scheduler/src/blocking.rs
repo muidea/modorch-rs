@@ -328,7 +328,8 @@ impl TaskScheduler {
         if rt.tracker.is_closed() {
             request_cancel(&cancel, &state);
         }
-        let runtime = self.runtime.clone();
+        let tracker = rt.tracker.clone();
+        let failures = rt.failures.clone();
         let owner = self.owner.clone();
         let generation = self.generation;
         let (value_tx, value) = oneshot::channel();
@@ -337,28 +338,24 @@ impl TaskScheduler {
         let submitted = class.executor.execute(Box::new(move || {
             let mut owned = owned;
             let _entered = span.enter();
-            let outcome =
-                runtime
-                    .0
-                    .tracker
-                    .scope_sync(owned.guard.lease.as_ref().unwrap().clone(), || {
-                        if cancel.is_cancelled() {
-                            return Ok(Err(FrameworkError::Cancelled));
-                        }
-                        owned.guard.resource.as_mut().unwrap().start();
-                        owned.guard.phase(TaskPhase::Running);
-                        state.send_if_modified(|s| {
-                            if *s == TaskState::Accepted {
-                                *s = TaskState::Running;
-                                true
-                            } else {
-                                false
-                            }
-                        });
-                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                            (owned.work.take().expect("unstarted task"))(cancel)
-                        }))
-                    });
+            let outcome = tracker.scope_sync(owned.guard.lease.as_ref().unwrap().clone(), || {
+                if cancel.is_cancelled() {
+                    return Ok(Err(FrameworkError::Cancelled));
+                }
+                owned.guard.resource.as_mut().unwrap().start();
+                owned.guard.phase(TaskPhase::Running);
+                state.send_if_modified(|s| {
+                    if *s == TaskState::Accepted {
+                        *s = TaskState::Running;
+                        true
+                    } else {
+                        false
+                    }
+                });
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    (owned.work.take().expect("unstarted task"))(cancel)
+                }))
+            });
             let result = match outcome {
                 Ok(Ok(value)) => {
                     let _ = value_tx.send(value);
@@ -376,10 +373,7 @@ impl TaskScheduler {
             };
             if let Err(error) = &result {
                 if !matches!(error, FrameworkError::Cancelled) {
-                    runtime
-                        .0
-                        .failures
-                        .report_for(owner, generation, error.clone());
+                    failures.report_for(owner, generation, error.clone());
                 }
             }
             owned.guard.resource.as_mut().unwrap().success = result.is_ok();

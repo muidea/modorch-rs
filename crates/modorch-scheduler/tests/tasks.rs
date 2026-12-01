@@ -952,43 +952,45 @@ async fn default_blocking_pool_joins_worker_threads_on_drop() {
         static TLS_GUARD: std::cell::RefCell<Option<TlsDropCounter>> = const { std::cell::RefCell::new(None) };
     }
 
-    let tracker = OperationTracker::new();
-    tracker.open().unwrap();
-    let runtime = SchedulerRuntime::with_resources(
-        tracker.clone(),
-        FailureReporter::new(),
-        2,
-        1,
-        ExecutionResources {
-            cpu_threads: 1,
-            cpu_capacity: 1,
-            blocking_io_threads: 1,
-            blocking_io_capacity: 1,
-            max_tasks_per_owner: 2,
-            max_waiters: 4,
-            max_waiters_per_owner: 2,
-            cpu_executor: None,
-            blocking_io_executor: None,
-        },
-    )
-    .unwrap();
-    let drops = Arc::new(AtomicUsize::new(0));
-    let drops_in_task = drops.clone();
-    let handle = runtime
-        .for_owner(ComponentRef::module("tls-join"))
-        .spawn_blocking_io(move |_| {
-            TLS_GUARD.with(|slot| {
-                *slot.borrow_mut() = Some(TlsDropCounter(drops_in_task));
-            });
-            Ok(())
-        })
+    for _ in 0..32 {
+        let tracker = OperationTracker::new();
+        tracker.open().unwrap();
+        let runtime = SchedulerRuntime::with_resources(
+            tracker.clone(),
+            FailureReporter::new(),
+            2,
+            1,
+            ExecutionResources {
+                cpu_threads: 1,
+                cpu_capacity: 1,
+                blocking_io_threads: 1,
+                blocking_io_capacity: 1,
+                max_tasks_per_owner: 2,
+                max_waiters: 4,
+                max_waiters_per_owner: 2,
+                cpu_executor: None,
+                blocking_io_executor: None,
+            },
+        )
         .unwrap();
-    handle.wait_finished().await.unwrap();
-    assert_eq!(drops.load(Ordering::SeqCst), 0);
-    tracker.close();
-    tracker.drain().await;
-    drop(runtime);
-    assert_eq!(drops.load(Ordering::SeqCst), 1);
+        let drops = Arc::new(AtomicUsize::new(0));
+        let drops_in_task = drops.clone();
+        let handle = runtime
+            .for_owner(ComponentRef::module("tls-join"))
+            .spawn_blocking_io(move |_| {
+                TLS_GUARD.with(|slot| {
+                    *slot.borrow_mut() = Some(TlsDropCounter(drops_in_task));
+                });
+                Ok(())
+            })
+            .unwrap();
+        handle.wait_finished().await.unwrap();
+        assert_eq!(drops.load(Ordering::SeqCst), 0);
+        tracker.close();
+        tracker.drain().await;
+        drop(runtime);
+        assert_eq!(drops.load(Ordering::SeqCst), 1);
+    }
 }
 
 #[tokio::test]

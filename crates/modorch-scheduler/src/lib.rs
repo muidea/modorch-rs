@@ -500,7 +500,8 @@ impl TaskScheduler {
             work: Some(task),
             guard,
         };
-        let runtime = self.runtime.clone();
+        let tracker = rt.tracker.clone();
+        let failures = rt.failures.clone();
         let owner = self.owner.clone();
         let generation = self.generation;
         let task_cancel = cancel.clone();
@@ -529,9 +530,7 @@ impl TaskScheduler {
                 let future =
                     std::panic::AssertUnwindSafe(async { task(task_cancel.clone()).await })
                         .catch_unwind();
-                let outcome = runtime
-                    .0
-                    .tracker
+                let outcome = tracker
                     .scope(owned.guard.lease.as_ref().unwrap().clone(), future)
                     .await;
                 let result = match outcome {
@@ -557,10 +556,7 @@ impl TaskScheduler {
                 };
                 if let Err(error) = &result {
                     if !matches!(error, FrameworkError::Cancelled) {
-                        runtime
-                            .0
-                            .failures
-                            .report_for(owner.clone(), generation, error.clone());
+                        failures.report_for(owner.clone(), generation, error.clone());
                     }
                 }
                 owned.guard.phase(TaskPhase::Finishing);
@@ -653,6 +649,7 @@ impl TaskScheduler {
             .admit_bound(self.owner.clone(), self.generation)?;
         let cancel = CancellationToken::new();
         let stop = cancel.clone();
+        let tracker = rt.tracker.clone();
         let scheduler = self.clone();
         let (done_tx, done) = watch::channel(false);
         let id = lease.id();
@@ -670,8 +667,9 @@ impl TaskScheduler {
         let join = tokio::spawn(async move {
             let _guard = guard;
             let _slot = slot;
-            let tracker = scheduler.runtime.0.tracker.clone();
-            tracker.scope(lease, async {
+            let loop_tracker = tracker.clone();
+            tracker.scope(lease, async move {
+                let scheduler = scheduler;
                 let mut ticks = tokio::time::interval_at(start, period.unwrap_or(Duration::from_secs(1)));
                 ticks.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
                 let mut running: Vec<TaskHandle> = vec![]; let mut pending = 0usize;
@@ -683,7 +681,7 @@ impl TaskScheduler {
                         _ = async { if let Some(handle) = first { let _ = handle.wait().await; } else { std::future::pending::<()>().await; } } => false,
                         _ = ticks.tick() => true,
                     };
-                    if scheduler.runtime.0.tracker.is_closed() { break; }
+                    if loop_tracker.is_closed() { break; }
                     running.retain(|h| !h.state().terminal());
                     if tick {
                         if running.len() < overlap { pending = pending.saturating_add(1); }
