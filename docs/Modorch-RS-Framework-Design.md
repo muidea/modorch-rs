@@ -4,7 +4,7 @@
 > **Cargo 主包：** `modorch`  
 > **文档类型：** 独立、完整的框架技术设计规范  
 > **适用范围：** 单进程、常驻型和任务驱动型 Rust 后端应用  
-> **规范状态：** 0.0.3 当前实现说明（2026-11-06 刷新，含 Module 入口增强；历史基线 `37bdc93`）；公开签名以源码/Rustdoc 为准，行为承诺由 Contracts 与执行证据共同确认
+> **规范状态：** 0.0.4 当前实现说明（2026-11-06 刷新，含 Module 入口增强；历史基线 `37bdc93`）；公开签名以源码/Rustdoc 为准，行为承诺由 Contracts 与执行证据共同确认
 
 ## 1. 框架定位、目标与边界
 
@@ -178,7 +178,7 @@ my-app/
 
 ### 3.3 Cargo / 版本策略
 
-根工作区使用 resolver 3、Edition 2024、版本 0.0.3、MIT、MSRV 1.85。当前尚无正式 Registry 发布声明。实际依赖与 Feature 定义见 [Facade manifest](../crates/modorch/Cargo.toml) 与 [兼容性说明](compatibility.md)。
+根工作区使用 resolver 3、Edition 2024、版本 0.0.4、MIT、MSRV 1.85。当前尚无正式 Registry 发布声明。实际依赖与 Feature 定义见 [Facade manifest](../crates/modorch/Cargo.toml) 与 [兼容性说明](compatibility.md)。
 
 默认开启 runtime/eventhub/scheduler；runtime 同时启用 eventhub 与 scheduler，core/registry 不可选，config-toml 与 observability 可选。没有库级 signals Feature；信号由宿主 Tokio 提供。Feature 是编译时加法，运行时选择由 ComponentSelection 完成。
 
@@ -503,7 +503,7 @@ sequenceDiagram
 
 ## 14. 公共 API 表面与兼容承诺
 
-唯一调用入口为 modorch；[Facade 源码](../crates/modorch/src/lib.rs) 定义完整导出和 prelude。Markdown 不重复维护全量签名。公开字段和错误变体在 0.0.3 开发阶段可能变化，迁移须复核结构体字面量、穷举匹配和 Feature。
+唯一调用入口为 modorch；[Facade 源码](../crates/modorch/src/lib.rs) 定义完整导出和 prelude。Markdown 不重复维护全量签名。公开字段和错误变体在 0.0.4 开发阶段可能变化，迁移须复核结构体字面量、穷举匹配和 Feature。
 
 StartupError.source 为 Box<FrameworkError>，标准 Error::source 暴露原始 FrameworkError；cleanup 与 ApplicationHandle 保留。ShutdownOptions.timeout 限制调用者等待而不取消关闭事务。具体边界见 [公共 API](public-api.md)、[兼容性](compatibility.md) 与本次文档验收记录。
 
@@ -609,4 +609,4 @@ cargo test -p modorch-eventhub --test concurrency -- --nocapture
 
 ### 17.2 文档验收定义
 
-本文件按 **Modorch-RS 0.0.3 当前实现** 刷新；验收清单的执行证据由独立验证报告记录。框架实现只有在公共 API、依赖图验证、消息正确性、并发边界、资源生命周期、停机可靠性以及跨仓库集成测试全部满足本文验收要求后，才可宣称符合本设计。
+本文件按 **Modorch-RS 0.0.4 当前实现** 刷新；验收清单的执行证据由独立验证报告记录。框架实现只有在公共 API、依赖图验证、消息正确性、并发边界、资源生命周期、停机可靠性以及跨仓库集成测试全部满足本文验收要求后，才可宣称符合本设计。

@@ -1,11 +1,11 @@
 # Dependency Contract
 
-适用于 modorch 0.0.3 当前开发树，Contract revision 1.2.0。维护责任：Framework Maintainer + QA。发布前必须以验证报告确认；规则文本和源码冲突时阻断发布。
+适用于 modorch 0.0.4 当前开发树，Contract revision 1.2.0。维护责任：Framework Maintainer + QA。发布前必须以验证报告确认；规则文本和源码冲突时阻断发布。
 
 ## DEP-001：依赖闭包与拓扑
 
 - Level: MUST
-- Applies to: 0.0.3 + 本次框架指纹
+- Applies to: 0.0.4 + 本次框架指纹
 - Status: Implemented；Verified 范围由[能力矩阵](../docs/reference/capability-matrix.md)与执行日志限定
 - Precondition: 选中的组件声明 requires / optional。
 - Trigger / Guarantee / Boundaries: RequireSelected 默认拒绝已注册但禁用的强依赖；IncludeRequired 显式补齐强依赖。optional 仅在已启用时参与排序。Initiator 的两类依赖均不能指向 Module；环在 build 阶段拒绝。
@@ -18,7 +18,7 @@
 ## DEP-002：缺失依赖与显式选择
 
 - Level: MUST
-- Applies to: 0.0.3 + 本次框架指纹
+- Applies to: 0.0.4 + 本次框架指纹
 - Status: Implemented；Verified 范围由[能力矩阵](../docs/reference/capability-matrix.md)与执行日志限定
 - Precondition: 启用组件引用强依赖。
 - Trigger / Guarantee / Boundaries: 未注册的强依赖返回 MissingDependency，不能靠 IncludeRequired 创建未知组件；已注册禁用返回 DisabledDependency。
@@ -31,7 +31,7 @@
 ## DEP-003：身份与重复注册
 
 - Level: MUST
-- Applies to: 0.0.3 + 本次框架指纹
+- Applies to: 0.0.4 + 本次框架指纹
 - Status: Implemented；Verified 范围由[能力矩阵](../docs/reference/capability-matrix.md)与执行日志限定
 - Precondition: 向同一 Builder 注册或选择组件。
 - Trigger / Guarantee / Boundaries: 身份为 ComponentKind + id；重复相同 ComponentRef 拒绝，选择未注册组件返回 ComponentUnavailable，不在运行后静默补装。
@@ -44,7 +44,7 @@
 ## DEP-004：可选依赖顺序
 
 - Level: MUST
-- Applies to: 0.0.3 + 本次框架指纹
+- Applies to: 0.0.4 + 本次框架指纹
 - Status: Implemented；Verified 范围由[能力矩阵](../docs/reference/capability-matrix.md)与执行日志限定
 - Precondition: optional 依赖恰好已启用。
 - Trigger / Guarantee / Boundaries: 依赖先启动，依赖方后启动，停机反向；optional 不启用缺失项，显式 IncludeRequired 只补 requires。

@@ -1,7 +1,7 @@
 # 组合多个业务库（Business Library Composition）
 
-> Applies to: modorch 0.0.3 开发树，按框架指纹匹配
-> Capability status: Verified（基于 modorch 0.0.3 现有公共 API；任何未来提议接口均显式标为 Proposed / Pseudocode）
+> Applies to: modorch 0.0.4 开发树，按框架指纹匹配
+> Capability status: Verified（基于 modorch 0.0.4 现有公共 API；任何未来提议接口均显式标为 Proposed / Pseudocode）
 > Last validated: 2026-11-30；Linux x86_64 / Rust 1.94（见[本轮验收追踪](../validation/2026-11-30/release-0.0.3-ready/README.md)）
 
 ## Goal
@@ -32,13 +32,13 @@
 
 ### 1. Bundle 纯注册约定（现有 API 与提议扩展）
 
-在 `modorch 0.0.3` 中，**框架尚未提供内置统一 `ComponentBundle` trait**；当前合规做法是每个业务库提供一个**纯注册函数**，接收 `&mut ApplicationBuilder` 与显式配置对象，只调用 `register_initiator` / `register_module`（可返回其默认的 `ComponentSelection` 建议清单供宿主合并）：
+在 `modorch 0.0.4` 中，**框架尚未提供内置统一 `ComponentBundle` trait**；当前合规做法是每个业务库提供一个**纯注册函数**，接收 `&mut ApplicationBuilder` 与显式配置对象，只调用 `register_initiator` / `register_module`（可返回其默认的 `ComponentSelection` 建议清单供宿主合并）：
 
 - **禁止副作用**：业务库注册函数与 `Factory::descriptor` / `Factory::validate_config` 必须纯内存无业务副作用；连接池、端口 `bind` 放入 `Lifecycle::setup`，外部流量接入放入 `activate_ingress`。
 - **宿主边界**：业务库不得自建 Tokio Runtime、不得注册 `ctrl_c`/信号处理器、不得读取环境变量、不得安装全局 `tracing` subscriber，也不得调用 `std::process::exit`。
 
 ```text
-Pseudocode / Non-compilable / Proposed：未来可能统一的显式 Bundle 注册接口（0.0.3 中不存在该 trait）
+Pseudocode / Non-compilable / Proposed：未来可能统一的显式 Bundle 注册接口（0.0.4 中不存在该 trait）
 
 pub trait ComponentBundle {
     fn register(&self, builder: &mut modorch::ApplicationBuilder) -> modorch::FrameworkResult<()>;
@@ -75,7 +75,7 @@ pub trait ComponentBundle {
 
 ## Complete runnable example
 
-当前 0.0.3 仓库尚未内嵌跨外置业务库的双库真实 fixture（外部双库联调在宿主应用工程中验证）；本仓库内可直接运行的组合基线包括：
+当前 0.0.4 仓库尚未内嵌跨外置业务库的双库真实 fixture（外部双库联调在宿主应用工程中验证）；本仓库内可直接运行的组合基线包括：
 
 1. 多模块注册、依赖顺序与请求/响应组合：[examples/multi-module/src/main.rs](../../examples/multi-module/src/main.rs)
 2. 入口预绑定、`activate_ingress` 与优雅退出示例：[examples/graceful-http/src/main.rs](../../examples/graceful-http/src/main.rs)
@@ -91,7 +91,7 @@ pub trait ComponentBundle {
 
 - 重复 `(ComponentKind, id)`、缺失强依赖或跨层循环依赖会在 `ApplicationBuilder::build` 前拒绝，不延迟到运行期部分启动（[DEP-001..003](../../contracts/dependency-contract.md)）。
 - 若某一业务库擅自在 `setup`/`ready` 内部直接对外部端口开始接流或脱离 `TaskScheduler` 使用裸 `tokio::spawn`，框架无法拦截或回收其孤儿任务与端口。
-- 本文说明的多业务库组合规范基于 `modorch 0.0.3` 已有公共 API；统一 `ComponentBundle` trait 与框架内双业务库联调示例仍属于后续计划边界，未宣称已内置。
+- 本文说明的多业务库组合规范基于 `modorch 0.0.4` 已有公共 API；统一 `ComponentBundle` trait 与框架内双业务库联调示例仍属于后续计划边界，未宣称已内置。
 
 ## Validation commands
 

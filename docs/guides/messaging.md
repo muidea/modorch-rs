@@ -1,6 +1,6 @@
 # Event、Command 与 Request
 
-> Applies to: modorch 0.0.3 开发树，按框架指纹匹配
+> Applies to: modorch 0.0.4 开发树，按框架指纹匹配
 > Capability status: Verified（仅[本次验证](../validation/2026-11-06/release-0.0.3/README.md)列出的命令与 Linux / Rust 1.94 范围）
 > Last validated: 2026-11-06；本地日志，远程 CI NotRun
 

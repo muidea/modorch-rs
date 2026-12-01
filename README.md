@@ -2,9 +2,9 @@
 
 Modorch 是单进程 Rust 后端应用的模块化编排库。应用拥有 main、Tokio Runtime、配置、信号与日志；框架提供 Initiator / Module、显式装配、DAG、共享服务租约、进程内消息、受管任务和检查式停机。
 
-当前为 **0.0.3 开发期 Candidate**，Rust >= 1.85、Edition 2024、MIT。尚未声明 crates.io / docs.rs 发布；验证范围与已知限制见[能力矩阵](docs/reference/capability-matrix.md)。
+当前为 **0.0.4 开发期 Candidate**，Rust >= 1.85、Edition 2024、MIT。尚未声明 crates.io / docs.rs 发布；验证范围与已知限制见[能力矩阵](docs/reference/capability-matrix.md)。
 
-当前版本与迁移见 [0.0.3 发布说明](docs/releases/0.0.3.md)；[0.0.1 首发说明](docs/releases/0.0.1.md)保留原交付记录。先前 0.1.0 是未发布的内部开发标号。
+当前版本与迁移见 [0.0.4 发布说明](docs/releases/0.0.4.md)（历史 [0.0.3](docs/releases/0.0.3.md)）；[0.0.1 首发说明](docs/releases/0.0.1.md)保留原交付记录。先前 0.1.0 是未发布的内部开发标号。
 
 从[入门指南](docs/getting-started.md)创建独立应用，或在当前源码运行：
 

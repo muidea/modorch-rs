@@ -1,6 +1,6 @@
 # 从零运行 Modorch 应用
 
-> Applies to: modorch 0.0.3 当前开发树；Rust >= 1.85，Edition 2024
+> Applies to: modorch 0.0.4 当前开发树；Rust >= 1.85，Edition 2024
 > Capability status: Verified；2026-11-02，Linux x86_64 / Rust 1.94；其他平台 NotRun
 
 ## Goal

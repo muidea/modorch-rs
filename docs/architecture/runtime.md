@@ -1,6 +1,6 @@
 # 运行时与关闭事务
 
-适用 0.0.3 当前实现；架构描述不扩大公共保证。
+适用 0.0.4 当前实现；架构描述不扩大公共保证。
 
 Builder 冻结验证后的描述符和工厂，start 拥有创建与补偿事务。正常关闭与依赖闭包恢复共享事务锁；超时只限制调用者，checkpoint 防止重复 teardown，代际防止旧能力复用。源码 crates/modorch-runtime/src/lib.rs 与 supervision.rs。
 

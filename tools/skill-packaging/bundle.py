@@ -14,7 +14,7 @@ import tempfile
 from preflight import digest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-REVISION = "1.0.7"
+REVISION = "1.0.8"
 MAX_ARCHIVE_BYTES = 16 * 1024 * 1024
 
 
@@ -39,7 +39,7 @@ def build(output, root=ROOT):
     files = {name: sha(data) for name, data in sorted(content.items())}
     manifest = {
         "format_version": 1, "bundle_revision": REVISION,
-        "framework_version": "0.0.3", "framework_identity": framework["identity"],
+        "framework_version": "0.0.4", "framework_identity": framework["identity"],
         "compatible_versions": framework["compatible_versions"],
         "contracts_revision": "1.2.0", "files": files,
         "tree_sha256": digest(files),

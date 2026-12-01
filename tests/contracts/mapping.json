@@ -1,6 +1,6 @@
 {
   "revision": "1.2.0",
-  "framework_version": "0.0.3",
+  "framework_version": "0.0.4",
   "tests": [
     {
       "rule_id": "COMP-001",

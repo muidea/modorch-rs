@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.4 Candidate — Blocking 线程池退出回收修复（2026-12-01）
+
+- 在 `modorch-scheduler` 的 `ThreadPool` 增加 `JoinHandle` 追踪，初始化失败与 `Drop` 时显式释放队列并 `join()` 全部非当前阻塞 I/O 工作线程，消除进程退出阶段并发析构风险。
+- 新增默认阻塞线程池退出回收及防工作线程自死锁回归测试；Contract 1.2.0 / Skill 1.0.8 绑定 0.0.4 新开发树指纹，说明见 [0.0.4 发布说明](docs/releases/0.0.4.md)。
+
 ## 0.0.3 Candidate — Module 入口增强（2026-11-06）
 
 - Module 增加可选 activate_ingress，初始启动与监督重建统一入口屏障；公开 API 默认无操作，保留服务发布边界。

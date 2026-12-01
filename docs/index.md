@@ -1,6 +1,6 @@
 # 文档索引
 
-当前 0.0.3 开发树；[能力矩阵](reference/capability-matrix.md)限定验证范围，[0.0.3 Candidate 历史记录](validation/2026-11-06/release-0.0.3/README.md)与[2026-11-30 Release Ready 追踪](validation/2026-11-30/release-0.0.3-ready/README.md)记录交付与验证证据。
+当前 0.0.4 开发树；[能力矩阵](reference/capability-matrix.md)限定验证范围，[0.0.4 Candidate 历史记录](validation/2026-11-06/release-0.0.3/README.md)与[2026-11-30 Release Ready 追踪](validation/2026-11-30/release-0.0.3-ready/README.md)记录交付与验证证据。
 
 | 读者 | 阅读路径 |
 |---|---|

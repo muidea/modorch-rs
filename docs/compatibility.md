@@ -1,6 +1,6 @@
 # 版本与兼容性
 
-所有框架 crate 使用同一 `0.0.3` 版本系列，Rust Edition 2024、Cargo resolver 3、MIT 许可证。0.x 期间公共 API 仍可按小版本演进，尚无正式 Registry 发布或包名占用声明。稳定 API 仅通过 Facade 引入，业务 DTO 版本由能力 Owner 管理。
+所有框架 crate 使用同一 `0.0.4` 版本系列，Rust Edition 2024、Cargo resolver 3、MIT 许可证。0.x 期间公共 API 仍可按小版本演进，尚无正式 Registry 发布或包名占用声明。稳定 API 仅通过 Facade 引入，业务 DTO 版本由能力 Owner 管理。
 
 Feature 表：
 
@@ -49,3 +49,7 @@ Cargo Feature 是加法组合，不能隔离同一依赖图中不同消费者的
 ## 0.0.3 Candidate 发布（2026-11-06）
 
 0.0.3 包含上节 Module 入口增强及重建激活失败补偿；八个框架 crate、示例和模板统一版本，契约 revision 1.2.0，匹配 Skill 1.0.7。1.0.6 是 0.0.2 开发树的本地验证归档，0.0.3 须安装新指纹 Bundle。旧 v0.0.1 / v0.0.2 工件不覆盖。发布范围仍为 GitHub 预发布源码与 Candidate Skill Bundle，未 cargo publish。验证见 [0.0.3 验收](validation/2026-11-06/release-0.0.3/README.md)。
+
+## 0.0.4 Candidate 发布（2026-12-01）
+
+0.0.4 保持公共 API 与 Contract 1.2.0 不变，修复 `modorch-scheduler` 默认阻塞 I/O `ThreadPool` 在 `Drop` 与部分启动失败路径下未 `join()` 工作线程的问题（含工作线程自身触发最后一跳释放的防自死锁保护）；八个框架 crate、示例和模板统一顺延至 `0.0.4`，匹配 Skill revision `1.0.8` 与新源码指纹，详见 [0.0.4 发布说明](releases/0.0.4.md)。

@@ -3,7 +3,7 @@
 ## COMPAT-001：版本与来源匹配
 
 - Level: MUST
-- Applies to: 0.0.3 开发树；Skill revision 1.0.7
+- Applies to: 0.0.4 开发树；Skill revision 1.0.8
 - Status: Implemented；执行证据见本次验证报告
 - Precondition: 外部应用准备运行 Skill 或安装 Bundle。
 - Trigger: preflight 通过 Cargo metadata --locked --offline 读取实际解析依赖。
@@ -31,7 +31,7 @@
 ## CFG-001：严格配置转换
 
 - Level: MUST
-- Applies to: 0.0.3 开发树
+- Applies to: 0.0.4 开发树
 - Status: Implemented，Verified 范围见能力矩阵
 - Precondition: 应用使用对应 Feature 或指标。
 - Trigger / Guarantee / Boundaries: 未知字段、非法容量及非 reject 发布策略在实例创建前拒绝；只有 enabled=true 转换为选择，配置文件加载和环境合并由宿主负责。
@@ -43,7 +43,7 @@
 ## OBS-001：有界诊断标签
 
 - Level: MUST
-- Applies to: 0.0.3 开发树
+- Applies to: 0.0.4 开发树
 - Status: Implemented，Verified 范围见能力矩阵
 - Precondition: 应用使用对应 Feature 或指标。
 - Trigger / Guarantee / Boundaries: 超过精确标签或字符串预算后聚合 overflow；已有标签继续精确累计，总量保持，快照不承诺跨字段原子性。
