@@ -93,6 +93,29 @@ struct ThreadPool {
     threads: usize,
     capacity: usize,
     sender: Mutex<Option<SyncSender<BlockingJob>>>,
+    handles: Mutex<Vec<std::thread::JoinHandle<()>>>,
+}
+impl Drop for ThreadPool {
+    fn drop(&mut self) {
+        let sender = self
+            .sender
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .take();
+        drop(sender);
+        let handles = std::mem::take(
+            &mut *self
+                .handles
+                .lock()
+                .unwrap_or_else(|poisoned| poisoned.into_inner()),
+        );
+        let current = std::thread::current().id();
+        for handle in handles {
+            if handle.thread().id() != current {
+                let _ = handle.join();
+            }
+        }
+    }
 }
 impl BlockingExecutor for ThreadPool {
     fn execute(&self, job: BlockingJob) -> FrameworkResult<()> {
@@ -100,9 +123,10 @@ impl BlockingExecutor for ThreadPool {
         if sender.is_none() {
             let (tx, rx) = sync_channel::<BlockingJob>(self.capacity);
             let receiver = Arc::new(Mutex::new(rx));
+            let mut spawned: Vec<std::thread::JoinHandle<()>> = Vec::with_capacity(self.threads);
             for index in 0..self.threads {
                 let receiver = receiver.clone();
-                std::thread::Builder::new()
+                let handle = match std::thread::Builder::new()
                     .name(format!("modorch-{}-{index}", self.name))
                     .spawn(move || {
                         loop {
@@ -114,11 +138,21 @@ impl BlockingExecutor for ThreadPool {
                             // an adapter panic from removing a pool worker permanently.
                             let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(job));
                         }
-                    })
-                    .map_err(|error| {
-                        FrameworkError::InvalidConfig(format!("execution pool startup: {error}"))
-                    })?;
+                    }) {
+                    Ok(handle) => handle,
+                    Err(error) => {
+                        drop(tx);
+                        for started in spawned {
+                            let _ = started.join();
+                        }
+                        return Err(FrameworkError::InvalidConfig(format!(
+                            "execution pool startup: {error}"
+                        )));
+                    }
+                };
+                spawned.push(handle);
             }
+            *self.handles.lock().unwrap() = spawned;
             *sender = Some(tx);
         }
         sender
@@ -149,6 +183,7 @@ impl ExecutionClass {
                     threads,
                     capacity,
                     sender: Mutex::new(None),
+                    handles: Mutex::new(Vec::new()),
                 })
             }),
             slots: Arc::new(Semaphore::new(capacity)),

@@ -939,3 +939,92 @@ async fn rejected_or_discarded_jobs_drop_captures_before_finished_ack_and_releas
         tracker.drain().await;
     }
 }
+
+#[tokio::test]
+async fn default_blocking_pool_joins_worker_threads_on_drop() {
+    struct TlsDropCounter(Arc<AtomicUsize>);
+    impl Drop for TlsDropCounter {
+        fn drop(&mut self) {
+            self.0.fetch_add(1, Ordering::SeqCst);
+        }
+    }
+    thread_local! {
+        static TLS_GUARD: std::cell::RefCell<Option<TlsDropCounter>> = const { std::cell::RefCell::new(None) };
+    }
+
+    let tracker = OperationTracker::new();
+    tracker.open().unwrap();
+    let runtime = SchedulerRuntime::with_resources(
+        tracker.clone(),
+        FailureReporter::new(),
+        2,
+        1,
+        ExecutionResources {
+            cpu_threads: 1,
+            cpu_capacity: 1,
+            blocking_io_threads: 1,
+            blocking_io_capacity: 1,
+            max_tasks_per_owner: 2,
+            max_waiters: 4,
+            max_waiters_per_owner: 2,
+            cpu_executor: None,
+            blocking_io_executor: None,
+        },
+    )
+    .unwrap();
+    let drops = Arc::new(AtomicUsize::new(0));
+    let drops_in_task = drops.clone();
+    let handle = runtime
+        .for_owner(ComponentRef::module("tls-join"))
+        .spawn_blocking_io(move |_| {
+            TLS_GUARD.with(|slot| {
+                *slot.borrow_mut() = Some(TlsDropCounter(drops_in_task));
+            });
+            Ok(())
+        })
+        .unwrap();
+    handle.wait_finished().await.unwrap();
+    assert_eq!(drops.load(Ordering::SeqCst), 0);
+    tracker.close();
+    tracker.drain().await;
+    drop(runtime);
+    assert_eq!(drops.load(Ordering::SeqCst), 1);
+}
+
+#[tokio::test]
+async fn dropping_last_scheduler_runtime_from_worker_thread_does_not_deadlock() {
+    let tracker = OperationTracker::new();
+    tracker.open().unwrap();
+    let runtime = SchedulerRuntime::with_resources(
+        tracker.clone(),
+        FailureReporter::new(),
+        4,
+        1,
+        ExecutionResources {
+            cpu_threads: 1,
+            cpu_capacity: 1,
+            blocking_io_threads: 2,
+            blocking_io_capacity: 2,
+            max_tasks_per_owner: 4,
+            max_waiters: 4,
+            max_waiters_per_owner: 4,
+            cpu_executor: None,
+            blocking_io_executor: None,
+        },
+    )
+    .unwrap();
+    let sched = runtime.for_owner(ComponentRef::module("self-drop"));
+    let runtime_in_task = runtime.clone();
+    drop(runtime);
+    let handle = sched
+        .spawn_blocking_io(move |_| {
+            std::thread::sleep(Duration::from_millis(20));
+            drop(runtime_in_task);
+            Ok(())
+        })
+        .unwrap();
+    drop(sched);
+    tracker.close();
+    handle.wait_finished().await.unwrap();
+    tracker.drain().await;
+}
